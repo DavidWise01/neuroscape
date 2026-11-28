@@ -329,6 +329,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_cross_run_quarantine_rust110.py' -v
       - name: RUST-111 signed cross-run custody highwater regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_signed_cross_run_highwater_rust111.py' -v
+      - name: RUST-112 signed external witness replay regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_external_signed_witness_rust112.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -816,6 +818,11 @@ jobs:
           python3 rust/tests/signed_cross_run_highwater_rust111.py \
             --output rust/tests/.rust111-signed-cross-run-highwater.json \
             --allow-hold-record
+      - name: RUST-112 archive missing independently acquired signed witness bytes HOLD
+        run: |
+          python3 rust/tests/external_signed_witness_rust112.py \
+            --output rust/tests/.rust112-external-signed-witness.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -919,6 +926,7 @@ jobs:
             rust/tests/.rust109-signed-quarantine-highwater.json
             rust/tests/.rust110-cross-run-quarantine.json
             rust/tests/.rust111-signed-cross-run-highwater.json
+            rust/tests/.rust112-external-signed-witness.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
