@@ -355,6 +355,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_external_anchor_continuity_rust123.py' -v
       - name: RUST-124 signed fork custody audit regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_signed_fork_custody_audit_rust124.py' -v
+      - name: RUST-125 durable signed fork custody regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_durable_signed_fork_audit_rust125.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -907,6 +909,11 @@ jobs:
           python3 rust/tests/signed_fork_custody_audit_rust124.py \
             --output rust/tests/.rust124-signed-fork-custody-audit.json \
             --allow-hold-record
+      - name: RUST-125 archive missing signed fork continuity HOLD
+        run: |
+          python3 rust/tests/durable_signed_fork_audit_rust125.py \
+            --output rust/tests/.rust125-durable-signed-fork-audit.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1023,6 +1030,7 @@ jobs:
             rust/tests/.rust122-external-custody-anchor.json
             rust/tests/.rust123-external-anchor-continuity.json
             rust/tests/.rust124-signed-fork-custody-audit.json
+            rust/tests/.rust125-durable-signed-fork-audit.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
