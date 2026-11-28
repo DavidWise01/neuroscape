@@ -349,6 +349,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_signed_reconciliation_audit_rust120.py' -v
       - name: RUST-121 signed custody audit continuity regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_custody_audit_continuity_rust121.py' -v
+      - name: RUST-122 external signed custody anchor regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_external_custody_anchor_rust122.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -886,6 +888,11 @@ jobs:
           python3 rust/tests/custody_audit_continuity_rust121.py \
             --output rust/tests/.rust121-custody-audit-continuity.json \
             --allow-hold-record
+      - name: RUST-122 archive missing external signed custody anchors HOLD
+        run: |
+          python3 rust/tests/external_custody_anchor_rust122.py \
+            --output rust/tests/.rust122-external-custody-anchor.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -999,6 +1006,7 @@ jobs:
             rust/tests/.rust119-durable-reconciliation.json
             rust/tests/.rust120-signed-reconciliation-audit.json
             rust/tests/.rust121-custody-audit-continuity.json
+            rust/tests/.rust122-external-custody-anchor.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
