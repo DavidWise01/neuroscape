@@ -337,6 +337,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_external_witness_highwater_rust114.py' -v
       - name: RUST-115 persistent external custody quarantine regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_external_custody_quarantine_rust115.py' -v
+      - name: RUST-116 signed custody challenge and fork retention regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_custody_challenge_rust116.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -844,6 +846,11 @@ jobs:
           python3 rust/tests/external_custody_quarantine_rust115.py \
             --output rust/tests/.rust115-external-custody-quarantine.json \
             --allow-hold-record
+      - name: RUST-116 archive missing independent challenge responses HOLD
+        run: |
+          python3 rust/tests/custody_challenge_rust116.py \
+            --output rust/tests/.rust116-custody-challenge.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -951,6 +958,7 @@ jobs:
             rust/tests/.rust113-witness-continuity.json
             rust/tests/.rust114-external-witness-highwater.json
             rust/tests/.rust115-external-custody-quarantine.json
+            rust/tests/.rust116-custody-challenge.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
