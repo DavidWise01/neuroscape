@@ -343,6 +343,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_challenge_continuity_rust117.py' -v
       - name: RUST-118 signed cross-custodian reconciliation regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_cross_custodian_reconciliation_rust118.py' -v
+      - name: RUST-119 durable signed reconciliation ledger regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_durable_reconciliation_rust119.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -865,6 +867,11 @@ jobs:
           python3 rust/tests/cross_custodian_reconciliation_rust118.py \
             --output rust/tests/.rust118-cross-custodian-reconciliation.json \
             --allow-hold-record
+      - name: RUST-119 archive missing signed reconciliation custody HOLD
+        run: |
+          python3 rust/tests/durable_reconciliation_rust119.py \
+            --output rust/tests/.rust119-durable-reconciliation.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -975,6 +982,7 @@ jobs:
             rust/tests/.rust116-custody-challenge.json
             rust/tests/.rust117-challenge-continuity.json
             rust/tests/.rust118-cross-custodian-reconciliation.json
+            rust/tests/.rust119-durable-reconciliation.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
