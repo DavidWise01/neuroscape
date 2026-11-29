@@ -405,6 +405,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_admission_rejection_continuity_rust148.py' -v
       - name: RUST-149 signed rejection reconsideration regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_rejection_reconsideration_rust149.py' -v
+      - name: RUST-150 external trust root attestation regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_trusted_attestation_intake_rust150.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1082,6 +1084,11 @@ jobs:
           python3 rust/tests/rejection_reconsideration_rust149.py \
             --output rust/tests/.rust149-rejection-reconsideration.json \
             --allow-hold-record
+      - name: RUST-150 archive missing independent trust root HOLD
+        run: |
+          python3 rust/tests/trusted_attestation_intake_rust150.py \
+            --output rust/tests/.rust150-trusted-attestation-intake.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1223,6 +1230,7 @@ jobs:
             rust/tests/.rust147-independent-retrieval-admission.json
             rust/tests/.rust148-admission-rejection-continuity.json
             rust/tests/.rust149-rejection-reconsideration.json
+            rust/tests/.rust150-trusted-attestation-intake.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
