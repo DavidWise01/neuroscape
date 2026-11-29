@@ -102,17 +102,17 @@ pub fn audit(history: &[Epoch<'_>], next: &Epoch<'_>) -> Audit {
             }
         }
     }
-    for i in 0..3 {
-        for j in (i + 1)..3 {
-            if next.witnesses[i].alias == next.witnesses[j].alias {
+    for (i, left) in next.witnesses.iter().enumerate() {
+        for right in next.witnesses.iter().skip(i + 1) {
+            if left.alias == right.alias {
                 flags.insert("DUPLICATE_ALIAS");
                 accepted = false;
             }
-            if next.witnesses[i].nonce == next.witnesses[j].nonce {
+            if left.nonce == right.nonce {
                 flags.insert("DUPLICATE_NONCE");
                 accepted = false;
             }
-            if next.witnesses[i].response == next.witnesses[j].response {
+            if left.response == right.response {
                 flags.insert("COPIED_RESPONSE");
             }
         }
