@@ -81,6 +81,8 @@ jobs:
         run: python3 rust/tests/run_rust009_browser.py
       - name: RUST-165 qualify live cabinet controls and observer lighting
         run: python3 rust/tests/run_rust165_cabinet.py
+      - name: RUST-167 reconcile cabinet receipt against exact source commit
+        run: python3 rust/tests/reconcile_cabinet_rust167.py
       - name: RUST-166 retain Chromium cabinet qualification receipt
         if: always()
         uses: actions/upload-artifact@v4
