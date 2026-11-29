@@ -415,6 +415,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_revocation_fork_highwater_rust153.py' -v
       - name: RUST-154 cross-fork revocation conservation regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_cross_fork_conservation_rust154.py' -v
+      - name: RUST-155 signed conservation highwater regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_signed_conservation_highwater_rust155.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1117,6 +1119,11 @@ jobs:
           python3 rust/tests/cross_fork_conservation_rust154.py \
             --output rust/tests/.rust154-cross-fork-conservation.json \
             --allow-hold-record
+      - name: RUST-155 archive missing signed conservation highwater HOLD
+        run: |
+          python3 rust/tests/signed_conservation_highwater_rust155.py \
+            --output rust/tests/.rust155-signed-conservation-highwater.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1263,6 +1270,7 @@ jobs:
             rust/tests/.rust152-key-revocation-finality.json
             rust/tests/.rust153-revocation-fork-highwater.json
             rust/tests/.rust154-cross-fork-conservation.json
+            rust/tests/.rust155-signed-conservation-highwater.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
