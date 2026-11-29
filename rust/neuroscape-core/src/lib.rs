@@ -302,3 +302,5 @@ pub mod match_core;
 
 /// RUST-007 strict deterministic copied-match evidence ledger.
 pub mod evidence_ledger;
+/// RUST-158: native observation-only witness identity rotation and replay checks.
+pub mod witness_rotation_rust158;
