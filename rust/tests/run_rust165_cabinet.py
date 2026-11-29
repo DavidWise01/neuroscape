@@ -6,10 +6,29 @@ read-only visual observer with terminal and invalid-state DOM fixtures.
 A terminal fixture is NOT evidence of a naturally completed game.
 """
 from pathlib import Path
+import atexit
+import json
+import os
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 ARCADE = ROOT / "index.html"
+RECEIPT = Path(__file__).with_name(".rust166-cabinet-qualification.json")
+AUDIT = {
+    "phase": "RUST-166",
+    "source_commit": os.environ.get("GITHUB_SHA", "local"),
+    "status": "HOLD",
+    "live_pages_verified": False,
+    "native_rust_verified": False,
+    "real_cpu_turn_observed": False,
+    "completed_match_observed": False,
+    "display_fixture_scope": ["cpu", "terminal", "invalid"],
+}
+
+@atexit.register
+def write_receipt():
+    RECEIPT.write_text(json.dumps(AUDIT, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+
 
 def snapshot(page):
     return page.evaluate("""() => ({
@@ -48,7 +67,24 @@ with sync_playwright() as p:
         assert_lamps(again)
         page.locator("#modeAuto").click()
         page.wait_for_function("() => document.querySelector('#modeAuto').classList.contains('active')")
-        page.wait_for_timeout(800)
+        # Prove the real bot scheduler drives the CPU side and observer lamp.
+        # No synthetic DOM changes have occurred at this point.
+        page.evaluate("""() => {
+          window.__rust166SeenCpu = false;
+          const bar = document.querySelector('#turnbar');
+          const lamp = document.querySelector('#cabinetLampCpu');
+          const check = () => {
+            if (bar.dataset.activeSide === 'e' && lamp.dataset.lit === 'true') {
+              window.__rust166SeenCpu = true;
+            }
+          };
+          const observer = new MutationObserver(check);
+          observer.observe(bar, {attributes: true, attributeFilter: ['data-active-side']});
+          observer.observe(lamp, {attributes: true, attributeFilter: ['data-lit']});
+          check();
+        }""")
+        page.wait_for_function("() => window.__rust166SeenCpu === true", timeout=15000)
+        AUDIT["real_cpu_turn_observed"] = True
         auto = snapshot(page)
         assert auto["ready"] and auto["slots"] == 10, auto
         assert_lamps(auto)
@@ -86,8 +122,9 @@ with sync_playwright() as p:
         page.locator("#restart").click()
         page.wait_for_function("() => document.querySelector('#cabinetLampPlayer')?.dataset.lit === 'true'")
         assert_lamps(snapshot(page))
-        print("RUST-165 PASS: startup, actual restart, actual mode toggles, 10 slots, observed lamps.")
-        print("RUST-165 PASS: synthetic CPU, terminal, and invalid-state observer fixtures.")
+        AUDIT["status"] = "PASS_LOCAL_CHROMIUM_GATE"
+        print("RUST-166 PASS: startup, restart, mode toggles, ten slots and real CPU turn observed.")
+        print("RUST-166 PASS: isolated synthetic terminal, CPU, and invalid-state fixtures.")
         print("BOUNDARY: no naturally completed match or deployed Pages session certified.")
         page.close()
     finally:
