@@ -363,6 +363,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_external_fork_continuity_rust127.py' -v
       - name: RUST-128 signed external fork continuity regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_signed_fork_continuity_audit_rust128.py' -v
+      - name: RUST-129 persistent signed fork audit regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_persistent_signed_fork_audit_rust129.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -935,6 +937,11 @@ jobs:
           python3 rust/tests/signed_fork_continuity_audit_rust128.py \
             --output rust/tests/.rust128-signed-fork-continuity-audit.json \
             --allow-hold-record
+      - name: RUST-129 archive missing persistent signed fork audit HOLD
+        run: |
+          python3 rust/tests/persistent_signed_fork_audit_rust129.py \
+            --output rust/tests/.rust129-persistent-signed-fork-audit.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1055,6 +1062,7 @@ jobs:
             rust/tests/.rust126-external-fork-ledger-audit.json
             rust/tests/.rust127-external-fork-continuity.json
             rust/tests/.rust128-signed-fork-continuity-audit.json
+            rust/tests/.rust129-persistent-signed-fork-audit.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
