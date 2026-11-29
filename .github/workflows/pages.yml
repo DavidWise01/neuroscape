@@ -83,6 +83,18 @@ jobs:
         run: python3 rust/tests/test_reconcile_cabinet_rust167.py
       - name: RUST-165 qualify live cabinet controls and observer lighting
         run: python3 rust/tests/run_rust165_cabinet.py
+      - name: RUST-168 observe full real turn-based arcade match
+        timeout-minutes: 8
+        run: python3 rust/tests/run_rust168_match.py
+      - name: RUST-168 retain full-match evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust168-full-match-pages-${{ github.run_id }}
+          path: rust/tests/.rust168-end-to-end.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90
       - name: RUST-167 reconcile cabinet receipt against exact source commit
         run: python3 rust/tests/reconcile_cabinet_rust167.py
       - name: RUST-166 retain Chromium cabinet qualification receipt
