@@ -83,6 +83,14 @@ class WitnessChallengeRUST130(unittest.TestCase):
     def repeated(self,key,marker):
         p=self.case()
         p[2][1][key]=p[2][0][key]
+        claim=p[2][1]
+        claim["challenge_receipt_sha256"]=hashlib.sha256(canonical({
+            "domain":DOMAIN,
+            "challenge_nonce_sha256":claim["challenge_nonce_sha256"],
+            "payload_sha256":claim["payload_sha256"],
+            "acquisition_nonce_sha256":claim["acquisition_nonce_sha256"],
+            "custodian_id":claim["custodian_id"]
+        })).hexdigest()
         self.assertIn(marker,run(p)["retained_conflicts"])
     def test_custodian_reuse(self):
         self.repeated("custodian_id","REUSED_CUSTODIAN_ID")
