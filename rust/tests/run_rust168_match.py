@@ -55,7 +55,7 @@ with sync_playwright() as playwright:
             const active=bar.dataset.activeSide;
             if(active==='p' && lamps[0].dataset.lit==='true')x.p=true;
             if(active==='e' && lamps[1].dataset.lit==='true')x.e=true;
-            const match=turn.textContent.match(/TURN\\s+(\\d+)/);
+            const match=turn.textContent.match(/TURN\s+(\d+)/);
             if(match)x.maxTurn=Math.max(x.maxTurn,Number(match[1]));
             x.observations++;
           };
