@@ -306,3 +306,5 @@ pub mod evidence_ledger;
 pub mod witness_rotation_rust158;
 /// RUST-159: native three-witness ledger conservation and replay decisions.
 pub mod witness_ledger_rust159;
+/// RUST-160: fixed-schema canonical witness bytes and SHA-256 parity.
+pub mod canonical_sha256_rust160;
