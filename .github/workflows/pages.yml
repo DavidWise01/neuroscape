@@ -425,6 +425,10 @@ jobs:
         run: |
           cargo test --manifest-path rust/neuroscape-core/Cargo.toml --locked witness_rotation_rust158 -- --nocapture
           python3 -m unittest discover -s rust/tests -p 'test_witness_rotation_native_parity_rust158.py' -v
+      - name: RUST-159 native three-witness ledger decision parity regression gate
+        run: |
+          cargo test --manifest-path rust/neuroscape-core/Cargo.toml --locked witness_ledger_rust159 -- --nocapture
+          python3 -m unittest discover -s rust/tests -p 'test_witness_ledger_native_parity_rust159.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1145,6 +1149,9 @@ jobs:
       - name: RUST-158 archive native rotation parity qualification HOLD
         run: |
           python3 -c 'import json; from pathlib import Path; p=Path("rust/tests/.rust158-native-rotation-parity.json"); p.write_text(json.dumps({"phase":"RUST-158","status":"HOLD_INDEPENDENT_CUSTODY_UNVERIFIED","native_rust_tests":"CI_GATE_CONFIGURED","shared_parity_vectors":10,"independent_witnesses_verified":0,"release_authorized":False},sort_keys=True,indent=2))'
+      - name: RUST-159 archive claimant ledger parity qualification HOLD
+        run: |
+          python3 -c 'import json; from pathlib import Path; p=Path("rust/tests/.rust159-native-ledger-parity.json"); p.write_text(json.dumps({"phase":"RUST-159","status":"HOLD_INDEPENDENT_CUSTODY_UNVERIFIED","native_rust_tests":"CI_GATE_CONFIGURED","shared_decision_vectors":13,"independent_witnesses_verified":0,"fork_selected":False,"release_authorized":False},sort_keys=True,indent=2))'
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1295,6 +1302,7 @@ jobs:
             rust/tests/.rust156-witness-conservation-continuity.json
             rust/tests/.rust157-witness-rotation-finality.json
             rust/tests/.rust158-native-rotation-parity.json
+            rust/tests/.rust159-native-ledger-parity.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
