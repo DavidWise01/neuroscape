@@ -1144,7 +1144,7 @@ jobs:
             --allow-hold-record
       - name: RUST-158 archive native rotation parity qualification HOLD
         run: |
-          python3 -c 'import json; from pathlib import Path; p=Path("rust/tests/.rust158-native-rotation-parity.json"); p.write_text(json.dumps({"phase":"RUST-158","status":"HOLD_INDEPENDENT_CUSTODY_UNVERIFIED","native_rust_tests":"CI_GATE_CONFIGURED","shared_parity_vectors":10,"independent_witnesses_verified":0,"release_authorized":False},sort_keys=True,indent=2)+"\\n")'
+          python3 -c 'import json; from pathlib import Path; p=Path("rust/tests/.rust158-native-rotation-parity.json"); p.write_text(json.dumps({"phase":"RUST-158","status":"HOLD_INDEPENDENT_CUSTODY_UNVERIFIED","native_rust_tests":"CI_GATE_CONFIGURED","shared_parity_vectors":10,"independent_witnesses_verified":0,"release_authorized":False},sort_keys=True,indent=2))'
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
