@@ -38,10 +38,10 @@ pub fn sha256(bytes: &[u8]) -> [u8; 32] {
             w[i] = w[i-16].wrapping_add(s0).wrapping_add(w[i-7]).wrapping_add(s1);
         }
         let [mut a,mut b,mut c,mut d,mut e,mut f,mut g,mut hh] = h;
-        for i in 0..64 {
+        for (&round_constant, &schedule_word) in K.iter().zip(w.iter()) {
             let s1=e.rotate_right(6)^e.rotate_right(11)^e.rotate_right(25);
             let ch=(e&f)^(!e&g);
-            let t1=hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(K[i]).wrapping_add(w[i]);
+            let t1=hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(round_constant).wrapping_add(schedule_word);
             let s0=a.rotate_right(2)^a.rotate_right(13)^a.rotate_right(22);
             let maj=(a&b)^(a&c)^(b&c);
             let t2=s0.wrapping_add(maj);
