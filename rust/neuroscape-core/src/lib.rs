@@ -304,3 +304,5 @@ pub mod match_core;
 pub mod evidence_ledger;
 /// RUST-158: native observation-only witness identity rotation and replay checks.
 pub mod witness_rotation_rust158;
+/// RUST-159: native three-witness ledger conservation and replay decisions.
+pub mod witness_ledger_rust159;
