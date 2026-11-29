@@ -411,6 +411,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_out_of_band_root_custody_rust151.py' -v
       - name: RUST-152 revoked key finality regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_key_revocation_finality_rust152.py' -v
+      - name: RUST-153 revocation fork highwater regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_revocation_fork_highwater_rust153.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1103,6 +1105,11 @@ jobs:
           python3 rust/tests/key_revocation_finality_rust152.py \
             --output rust/tests/.rust152-key-revocation-finality.json \
             --allow-hold-record
+      - name: RUST-153 archive missing independent revocation custody HOLD
+        run: |
+          python3 rust/tests/revocation_fork_highwater_rust153.py \
+            --output rust/tests/.rust153-revocation-fork-highwater.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1247,6 +1254,7 @@ jobs:
             rust/tests/.rust150-trusted-attestation-intake.json
             rust/tests/.rust151-out-of-band-root-custody.json
             rust/tests/.rust152-key-revocation-finality.json
+            rust/tests/.rust153-revocation-fork-highwater.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
