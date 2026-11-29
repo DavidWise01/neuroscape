@@ -51,6 +51,8 @@ jobs:
       - name: RUST-165 qualify live cabinet controls and observer lighting
         working-directory: .
         run: python3 rust/tests/run_rust165_cabinet.py
+      - name: RUST-169 verify full-match receipt rejection boundaries
+        run: python3 rust/tests/test_reconcile_match_rust169.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
