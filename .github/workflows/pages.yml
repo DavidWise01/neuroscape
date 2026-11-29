@@ -86,6 +86,8 @@ jobs:
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
+      - name: RUST-168 reconcile exact-commit full-match evidence
+        run: python3 rust/tests/reconcile_match_rust168.py
       - name: RUST-168 retain full-match evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
