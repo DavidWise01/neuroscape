@@ -401,6 +401,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_retrieval_session_custody_rust146.py' -v
       - name: RUST-147 independent retrieval evidence admission regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_independent_retrieval_admission_rust147.py' -v
+      - name: RUST-148 signed admission rejection continuity regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_admission_rejection_continuity_rust148.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1068,6 +1070,11 @@ jobs:
           python3 rust/tests/independent_retrieval_admission_rust147.py \
             --output rust/tests/.rust147-independent-retrieval-admission.json \
             --allow-hold-record
+      - name: RUST-148 archive missing signed admission rejection continuity HOLD
+        run: |
+          python3 rust/tests/admission_rejection_continuity_rust148.py \
+            --output rust/tests/.rust148-admission-rejection-continuity.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1207,6 +1214,7 @@ jobs:
             rust/tests/.rust145-response-origin-attestation.json
             rust/tests/.rust146-retrieval-session-custody.json
             rust/tests/.rust147-independent-retrieval-admission.json
+            rust/tests/.rust148-admission-rejection-continuity.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
