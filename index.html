@@ -1750,8 +1750,42 @@ body>main .hand-heading strong:before{content:"▰  ";color:#75f4ff}
 body>main .foot .info{border-radius:10px;border:1px solid #9768b6}
 @media(max-width:740px){body>main{width:calc(100% - 8px);padding:7px!important;border-width:2px}body>main #gameBoard{border-width:5px!important;border-radius:12px}body>main #gameBoard:before{font-size:8px;letter-spacing:.05em}body>main .actions{padding:8px!important;gap:7px}body>main .actions button{min-height:44px!important;letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){body>main .actions button{transition:none}}
+</style>
+<style id="rust163-concept-cabinet">
+/* RUST-163: aesthetic-only cabinet overlay; original controls, lanes, state machine unchanged. */
+:root{--cab-silver:#c4cad6;--cab-darkmetal:#383c4a;--cab-amber:#ffa249;--cab-violet:#b16cff;--cab-cyan:#81f5ff}
+body{background:radial-gradient(ellipse 70% 36% at 50% 1%,#6a36834d,transparent),repeating-linear-gradient(90deg,#0b0912 0 90px,#120e1b 91px 92px)!important}
+body>header{position:relative;margin-top:32px!important;border:6px solid #acb6c5!important;border-bottom:0!important;border-radius:28px 28px 0 0!important;background:linear-gradient(145deg,#5c6070,#171423 15%,#20162c 85%,#7a8191)!important}
+body>header:before{content:"◉ 1 PLAYER  /  2 PLAYER ◉";position:absolute;top:-23px;left:50%;transform:translateX(-50%);white-space:nowrap;border:2px solid #79879c;border-radius:20px 20px 0 0;background:#181525;color:#85f8ff;font:700 10px monospace;letter-spacing:.14em;padding:3px 16px;text-shadow:0 0 10px #86f9ff}
+body>header nav button{border-radius:40px!important;border:2px solid #bb99e4!important;box-shadow:inset 0 2px 5px #fff2,0 3px 0 #171120,0 0 13px #9f65e577}
+body>.cabinet-marquee{position:relative;isolation:isolate;overflow:hidden;max-width:1480px;border:7px solid #c7cfdd!important;border-left-color:#7e8798!important;border-right-color:#7e8798!important;border-radius:0!important;padding:28px 20px 30px!important;background:linear-gradient(95deg,#271529,#632747 28%,#25183b 60%,#171523)!important;box-shadow:inset 0 0 0 4px #252634,inset 0 0 50px #ff764f35,0 0 20px #b473f645!important}
+body>.cabinet-marquee:before{content:"";position:absolute;inset:3px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 28px,#ffffff07 29px 30px);z-index:-1}
+body>.cabinet-marquee:after{content:"◆ ◆ ◆ ◆ ◆";display:block;margin-top:12px;color:#ffb173;letter-spacing:2.3em;font-size:9px;text-indent:2.3em;text-shadow:0 0 12px #ff884f}
+body>.cabinet-marquee strong{font:1000 clamp(28px,6vw,76px)/1.05 system-ui!important;letter-spacing:.11em!important;color:#f3e8f8!important;text-shadow:0 3px 0 #813b44,0 0 13px #ffab67,0 0 40px #c36aff!important;-webkit-text-stroke:1px #ead7f3}
+body>.cabinet-marquee small{font-size:clamp(10px,1.3vw,15px)!important;font-weight:900!important;color:#96faff!important}
+body>main{position:relative;isolation:isolate;border:9px ridge #aeb7c7!important;border-top:0!important;border-radius:0 0 54px 54px!important;background:linear-gradient(90deg,#686f7e 0,#242530 1.6%,#18111f 5%,#120e19 50%,#18111f 95%,#242530 98.4%,#808997 100%)!important;box-shadow:inset 0 0 0 4px #0c0b12,0 35px 60px #000c,0 0 70px #ac5eff45!important}
+body>main:before,body>main:after{content:"";pointer-events:none;position:absolute;top:20px;bottom:40px;width:5px;border-radius:10px;z-index:-1}
+body>main:before{left:8px;background:#ffab60;box-shadow:0 0 8px #ff9d50,0 0 25px #ff8b4d}
+body>main:after{right:8px;background:#bc80ff;box-shadow:0 0 8px #bb7bff,0 0 25px #bd72ff}
+body>main #turnbar{position:relative;border:2px solid #ffc18a!important;border-radius:12px!important;padding:14px!important;background:linear-gradient(110deg,#39202c,#1d2233,#37233c)!important;box-shadow:inset 0 0 12px #ff9e4733,0 0 13px #ff9c4b55!important}
+body>main #turnbar:before{content:"●  PLAYER TURN STATUS";display:block;color:#82f8ff;font:800 10px monospace;letter-spacing:.12em;margin-right:14px;text-shadow:0 0 10px #82f8ff}
+body>main #gameBoard{overflow:hidden;margin:20px auto 26px!important;border:clamp(7px,1.6vw,20px) ridge #a8b1c0!important;border-radius:35px!important;padding:clamp(8px,2.2vw,24px)!important;background:radial-gradient(ellipse at center,#2d203b 0,#120d1f 72%,#090811 100%)!important;box-shadow:inset 0 0 0 3px #222437,inset 0 0 55px #000c,0 0 0 4px #424656,0 15px 30px #000c,0 0 35px #9e6aff55!important}
+body>main #gameBoard:before{content:"◉  NEUROSCAPE CRT  ◉  P1 / VS / CPU";padding:7px 0 16px!important;font:800 clamp(9px,1vw,13px) monospace!important;letter-spacing:.19em!important;color:#a9fbff!important}
+body>main #gameBoard .side{background:linear-gradient(140deg,#1d152a,#281a34)!important;border:2px solid #976abc!important;box-shadow:inset 0 0 20px #110a1f,0 0 12px #ab74ef33}
+body>main #gameBoard .side.you{border-color:#ff954c!important}
+body>main #gameBoard .divider{border-radius:8px;background:linear-gradient(90deg,#6d3f39,#251a39,#6a3b39)!important;border-color:#d1a7e4!important;box-shadow:0 0 11px #a15aff70}
+body>main .actions{position:relative;margin:28px 8px!important;padding:27px clamp(9px,2vw,25px) 30px!important;border:8px ridge #b4bdc9!important;border-radius:12px 12px 40px 40px!important;background:linear-gradient(165deg,#707786 0%,#414354 8%,#272034 28%,#14121e 100%)!important;box-shadow:inset 0 0 0 2px #8e97a8,inset 0 0 22px #ffffff22,0 12px 0 #07060b,0 23px 32px #000b!important;transform:perspective(1200px) rotateX(3deg);transform-origin:top}
+body>main .actions:before{content:"●  CONTROL DECK  •  TURN BASED";position:absolute;top:6px;left:19px;color:#93f7ff;font:700 10px monospace;letter-spacing:.11em}
+body>main .actions button{position:relative;min-height:64px!important;padding:13px 22px!important;border:4px outset #d3a5ff!important;border-radius:100px!important;background:radial-gradient(circle at 40% 22%,#9d73ce,#493066 65%,#20182a)!important;color:#f7ebff!important;text-shadow:0 1px 2px #000!important;box-shadow:inset 0 3px 6px #fff6,inset 0 -5px 8px #10081a,0 7px 0 #110e18,0 0 20px #af6dff70!important}
+body>main .actions #next{background:radial-gradient(circle at 40% 22%,#ffd098,#d27635 55%,#71301c)!important;border-color:#ffc18b!important;box-shadow:inset 0 3px 6px #fff7,inset 0 -5px 8px #60280f,0 7px 0 #3f190f,0 0 22px #ffa24caa!important}
+body>main .hand-area{border:8px ridge #aeb5c4!important;border-radius:18px!important;padding:clamp(8px,2vw,22px)!important;background:linear-gradient(165deg,#362940,#170f23)!important;box-shadow:inset 0 0 25px #0008,0 12px 24px #0008!important}
+body>main .hand-heading{padding-bottom:8px;border-bottom:2px solid #9c69ca}
+body>main .foot{border:2px solid #6e567e;border-radius:13px;padding:10px;background:#0d0b15}
+@media(max-width:750px){body>header{margin-top:24px!important}body>header:before{font-size:8px}body>.cabinet-marquee{padding:16px 8px!important}body>main{border-width:4px!important;border-radius:0 0 24px 24px!important}body>main:before,body>main:after{display:none}body>main #gameBoard{margin:11px auto!important;border-width:7px!important;border-radius:16px!important}body>main #gameBoard:before{letter-spacing:.04em!important}body>main .actions{margin:13px 0!important;padding:26px 7px 17px!important;transform:none;border-width:4px!important}body>main .actions button{min-height:50px!important;padding:8px!important}body>main .hand-area{border-width:4px!important}}
+@media(prefers-reduced-motion:reduce){body>main .actions{scroll-behavior:auto}}
 </style></head><body>
 <!-- RUST-162 ARCADE CABINET PRESENTATION -->
+<!-- RUST-163 CONCEPT CABINET: VISUAL SHELL ONLY -->
 <header><div><h1>NEUROSCAPE</h1><p>v2.9.34 · BONE WHITE ARENA / EVIDENCE ELIGIBILITY</p></div><nav><button id="modeHuman" class="active" type="button">Play vs Bot</button><button id="modeAuto" type="button">Bot vs Bot</button><button id="restart" type="button">Restart match</button><a href="./archive/neuroscape-v2.7.4.html">Archive / Labs</a></nav></header>
 <div class="cabinet-marquee" aria-label="Neuroscape arcade cabinet marquee"><strong>NEUROSCAPE</strong><small>TURN-BASED ARCADE · PLAYER vs CPU · FIVE LANES</small></div>
 <main><div class="turnbar" id="turnbar"><strong id="turnText">STARTING ARCADE · FIVE SQUARES PER PLAYER</strong><div class="phases" id="phaseStrip"></div></div>
