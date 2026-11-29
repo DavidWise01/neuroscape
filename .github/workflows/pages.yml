@@ -79,6 +79,8 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Require phase and combat replay parity before publication
         run: python3 rust/tests/run_rust009_browser.py
+      - name: RUST-167 test receipt reconciliation rejection boundaries
+        run: python3 rust/tests/test_reconcile_cabinet_rust167.py
       - name: RUST-165 qualify live cabinet controls and observer lighting
         run: python3 rust/tests/run_rust165_cabinet.py
       - name: RUST-167 reconcile cabinet receipt against exact source commit
