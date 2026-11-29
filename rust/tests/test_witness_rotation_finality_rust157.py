@@ -88,9 +88,11 @@ class WitnessRotationFinalityRUST157(unittest.TestCase):
     def test_hold_status(self):
         first,*_=self.first()
         self.assertEqual(report(first)["status"],HOLD)
-    def test_retained_fingerprint_after_alias_change(self):
-        _,second,*_=self.first()
-        self.assertIn("REPLAYED_RESPONSE_FINGERPRINT",second[-1]["retained_conflicts"])
+    def test_source_responses_advance_with_new_highwater(self):
+        first,second,*_=self.first()
+        self.assertNotEqual(
+            first[0]["observation"]["claims"][0]["source_response_sha256"],
+            second[-1]["observation"]["claims"][0]["source_response_sha256"])
     def test_copied_inventory_after_alias_change(self):
         _,second,*_=self.first()
         self.assertIn("COPIED_CONSERVATION_INVENTORY",second[-1]["retained_conflicts"])
@@ -121,9 +123,13 @@ class WitnessRotationFinalityRUST157(unittest.TestCase):
         with self.assertRaises(ValueError):
             append(first,new,signed(new,2),claims,mock)
     def test_rotated_custodian_does_not_clear_replay(self):
-        first,_,_,new,_,claims=self.first()
-        for i,c in enumerate(claims):c["custodian_alias"]="replacement-"+str(i)
-        later=append(first,new,signed(new,2),claims,mock)
+        first,_,old,_,initial,_=self.first()
+        replay=copy.deepcopy(initial)
+        for i,c in enumerate(replay):
+            c["previous_alias_sha256"]=digest(initial[i]["witness_alias"])
+            c["custodian_alias"]="replacement-"+str(i)
+            c["witness_alias"]="rotated-"+str(i)
+        later=append(first,old,signed(old,1),replay,mock)
         self.assertIn("REPLAYED_RESPONSE_FINGERPRINT",later[-1]["retained_conflicts"])
     def test_duplicate_alias_rejected(self):
         self.reject_first(lambda s,p,c:c[1].update(witness_alias=c[0]["witness_alias"]))
