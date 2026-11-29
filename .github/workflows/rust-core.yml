@@ -46,3 +46,6 @@ jobs:
       - name: RUST-010 certify 64-step browser parity
         working-directory: .
         run: python3 rust/tests/run_rust009_browser.py
+      - name: RUST-165 qualify live cabinet controls and observer lighting
+        working-directory: .
+        run: python3 rust/tests/run_rust165_cabinet.py
