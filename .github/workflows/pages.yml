@@ -377,6 +377,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_acquisition_session_attestation_rust134.py' -v
       - name: RUST-135 externally observed acquisition regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_external_acquisition_observation_rust135.py' -v
+      - name: RUST-136 external observation replay and independence gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_external_observation_replay_rust136.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -984,6 +986,11 @@ jobs:
           python3 rust/tests/external_acquisition_observation_rust135.py \
             --output rust/tests/.rust135-external-acquisition-observation.json \
             --allow-hold-record
+      - name: RUST-136 archive missing independent external replay evidence HOLD
+        run: |
+          python3 rust/tests/external_observation_replay_rust136.py \
+            --output rust/tests/.rust136-external-observation-replay.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1111,6 +1118,7 @@ jobs:
             rust/tests/.rust133-three-root-challenge.json
             rust/tests/.rust134-acquisition-session-attestation.json
             rust/tests/.rust135-external-acquisition-observation.json
+            rust/tests/.rust136-external-observation-replay.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
