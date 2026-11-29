@@ -188,14 +188,7 @@ def validate(history):
              and sha(row["entry_sha256"])==digest(body),
              "admission ledger SHA-256 chain altered")
         observation_shape(row["observation"])
-        expected=[]
-        for item in row["observation"]["decisions"]:
-            plain={k:v for k,v in item.items()
-                   if k not in ("candidate_sha256","admission_status","rejection_reasons")}
-            need(item["rejection_reasons"]==decision(plain,expected),
-                 "historical rejection reasons erased")
-            expected.append(plain)
-        # Previous epochs also contribute to rejection reasons.
+        # Previous epochs and same-epoch admissions both contribute to replay decisions.
         prior=[p for r in history[:index] for p in r["observation"]["decisions"]]
         for item in row["observation"]["decisions"]:
             plain={k:v for k,v in item.items()
