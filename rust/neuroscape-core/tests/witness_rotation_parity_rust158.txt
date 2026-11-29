@@ -1,0 +1,11 @@
+# predecessor|epoch|head|response|nonce|false_independence|expected_decision|replayed_response
+w0|2|head2|r2|n2|0|HOLD_UNVERIFIED_EXTERNAL_WITNESS|0
+w0|2|head2|r1|n2|0|HOLD_UNVERIFIED_EXTERNAL_WITNESS|1
+w0|2|head2|r1|n1|0|HOLD_UNVERIFIED_EXTERNAL_WITNESS|1
+w0|0|head2|r2|n2|0|REJECT_SOURCE_ROLLBACK|0
+w0|1|head2|r2|n2|0|REJECT_SAME_EPOCH_FORK|0
+w0|1|head1|r2|n2|0|HOLD_UNVERIFIED_EXTERNAL_WITNESS|0
+wrong|2|head2|r2|n2|0|REJECT_ALIAS_ANCESTRY|0
+w0|2|head2|r2|n2|1|REJECT_FALSE_CUSTODY|0
+wrong|0|head2|r1|n1|1|REJECT_FALSE_CUSTODY|1
+wrong|0|head2|r1|n1|0|REJECT_ALIAS_ANCESTRY|1
