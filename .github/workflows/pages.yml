@@ -79,6 +79,8 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Require phase and combat replay parity before publication
         run: python3 rust/tests/run_rust009_browser.py
+      - name: RUST-165 qualify live cabinet controls and observer lighting
+        run: python3 rust/tests/run_rust165_cabinet.py
       - name: RUST-016 reproduce exact-commit WASM in isolated Cargo build
         run: python3 rust/tests/reproduce_wasm.py
       - uses: actions/download-artifact@v4
