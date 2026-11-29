@@ -381,6 +381,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_external_observation_replay_rust136.py' -v
       - name: RUST-137 read-only external acquisition probe regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_external_acquisition_probe_rust137.py' -v
+      - name: RUST-138 signed retrieval ledger regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_signed_retrieval_ledger_rust138.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -998,6 +1000,11 @@ jobs:
           python3 rust/tests/external_acquisition_probe_rust137.py \
             --output rust/tests/.rust137-external-acquisition-probe.json \
             --allow-hold-record
+      - name: RUST-138 archive missing signed retrieval evidence HOLD
+        run: |
+          python3 rust/tests/signed_retrieval_ledger_rust138.py \
+            --output rust/tests/.rust138-signed-retrieval-ledger.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1127,6 +1134,7 @@ jobs:
             rust/tests/.rust135-external-acquisition-observation.json
             rust/tests/.rust136-external-observation-replay.json
             rust/tests/.rust137-external-acquisition-probe.json
+            rust/tests/.rust138-signed-retrieval-ledger.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
