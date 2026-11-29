@@ -15,6 +15,9 @@ def verify(receipt=RECEIPT, arcade=ARCADE, expected_commit=None):
     if not expected_commit or expected_commit == "local":
         raise ValueError("MISSING_GITHUB_SOURCE_IDENTITY")
     record = json.loads(Path(receipt).read_text(encoding="utf-8"))
+    if record.get("status") == "HOLD":
+        reason = record.get("hold_reason", "UNQUALIFIED_EXECUTION")
+        raise ValueError("HOLD:" + str(reason))
     checks = [
         (record.get("phase") == "RUST-168", "WRONG_PHASE"),
         (record.get("source_commit") == expected_commit, "SOURCE_COMMIT_MISMATCH"),
