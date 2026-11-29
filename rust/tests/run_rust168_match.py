@@ -9,7 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 ROOT = Path(__file__).resolve().parents[2]
 RECEIPT = ROOT / "rust/tests/.rust168-end-to-end.json"
@@ -67,12 +67,27 @@ with sync_playwright() as playwright:
         page.wait_for_function("() => document.querySelector('#modeAuto').classList.contains('active')", timeout=10000)
         # A real engine terminal must appear in normal automated play.
         # The game's own 250-turn limit may generate DRAW; that is also a terminal.
-        page.wait_for_function("""() => {
-          const result=document.querySelector('#gameResult')?.textContent?.trim();
-          return ['PLAYER WINS','BOT WINS','DRAW'].includes(result)
-            && document.querySelector('#turnbar')?.dataset.rhythm==='finished'
-            && document.querySelector('#cabinetTurnPhase')?.textContent==='MATCH COMPLETE';
-        }""", timeout=360000)
+        try:
+            page.wait_for_function("""() => {
+              const result=document.querySelector('#gameResult')?.textContent?.trim();
+              return ['PLAYER WINS','BOT WINS','DRAW'].includes(result)
+                && document.querySelector('#turnbar')?.dataset.rhythm==='finished'
+                && document.querySelector('#cabinetTurnPhase')?.textContent==='MATCH COMPLETE';
+            }""", timeout=360000)
+        except PlaywrightTimeout:
+            record["hold_reason"] = "NATURAL_TERMINAL_TIMEOUT"
+            record["last_observed"] = page.evaluate("""() => ({
+              turn: document.querySelector('#turnText')?.textContent || null,
+              rhythm: document.querySelector('#turnbar')?.dataset.rhythm || null,
+              active: document.querySelector('#turnbar')?.dataset.activeSide || null,
+              phase: document.querySelector('#cabinetTurnPhase')?.textContent || null,
+              result: document.querySelector('#gameResult')?.textContent || null,
+              lamps: [document.querySelector('#cabinetLampPlayer')?.dataset.lit,
+                      document.querySelector('#cabinetLampCpu')?.dataset.lit],
+              observer: window.__rust168 || null
+            })""")
+            record["browser_errors"] = errors[:10]
+            raise
         observed = page.evaluate("""() => ({
           ...window.__rust168,
           winner: document.querySelector('#gameResult').textContent.trim(),
