@@ -393,6 +393,8 @@ jobs:
         run: python3 -m unittest discover -s rust/tests -p 'test_highwater_custody_continuity_rust142.py' -v
       - name: RUST-143 independent custody challenge issuance regression gate
         run: python3 -m unittest discover -s rust/tests -p 'test_custody_challenge_issuance_rust143.py' -v
+      - name: RUST-144 source-bound witness response acquisition regression gate
+        run: python3 -m unittest discover -s rust/tests -p 'test_witness_response_acquisition_rust144.py' -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1040,6 +1042,11 @@ jobs:
           python3 rust/tests/custody_challenge_issuance_rust143.py \
             --output rust/tests/.rust143-custody-challenge-issuance.json \
             --allow-hold-record
+      - name: RUST-144 archive missing independently acquired witness responses HOLD
+        run: |
+          python3 rust/tests/witness_response_acquisition_rust144.py \
+            --output rust/tests/.rust144-witness-response-acquisition.json \
+            --allow-hold-record
       - name: RUST-015 archive immutable replay acceptance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -1175,6 +1182,7 @@ jobs:
             rust/tests/.rust141-external-provider-highwater.json
             rust/tests/.rust142-highwater-custody-continuity.json
             rust/tests/.rust143-custody-challenge-issuance.json
+            rust/tests/.rust144-witness-response-acquisition.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
