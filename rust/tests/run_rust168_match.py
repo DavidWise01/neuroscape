@@ -9,6 +9,8 @@ import hashlib
 import json
 import os
 import traceback
+import time
+from cabinet_progress_rust172 import ProgressMonitor
 from pathlib import Path
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
@@ -68,29 +70,41 @@ with sync_playwright() as playwright:
         }""")
         page.locator("#modeAuto").click()
         page.wait_for_function("() => document.querySelector('#modeAuto').classList.contains('active')", timeout=10000)
-        # A real engine terminal must appear in normal automated play.
-        # The game's own 250-turn limit may generate DRAW; that is also a terminal.
-        try:
-            page.wait_for_function("""() => {
-              const result=document.querySelector('#gameResult')?.textContent?.trim();
-              return ['PLAYER WINS','BOT WINS','DRAW'].includes(result)
-                && document.querySelector('#turnbar')?.dataset.rhythm==='finished'
-                && document.querySelector('#cabinetTurnPhase')?.textContent==='MATCH COMPLETE';
-            }""", timeout=360000)
-        except PlaywrightTimeout:
-            record["hold_reason"] = "NATURAL_TERMINAL_TIMEOUT"
-            record["last_observed"] = page.evaluate("""() => ({
-              turn: document.querySelector('#turnText')?.textContent || null,
-              rhythm: document.querySelector('#turnbar')?.dataset.rhythm || null,
-              active: document.querySelector('#turnbar')?.dataset.activeSide || null,
-              phase: document.querySelector('#cabinetTurnPhase')?.textContent || null,
-              result: document.querySelector('#gameResult')?.textContent || null,
-              lamps: [document.querySelector('#cabinetLampPlayer')?.dataset.lit,
-                      document.querySelector('#cabinetLampCpu')?.dataset.lit],
-              observer: window.__rust168 || null
-            })""")
-            record["browser_errors"] = errors[:10]
-            raise
+        # Observe real DOM progress; never inject actions or force a result.
+        # A moving match can continue up to the fixed wall-clock bound.
+        monitor = ProgressMonitor(stall_seconds=25)
+        began = time.monotonic()
+        while True:
+            view = page.evaluate("""() => {
+              const bar=document.querySelector('#turnbar');
+              const result=document.querySelector('#gameResult')?.textContent?.trim() || '';
+              const rhythm=bar?.dataset.rhythm || '';
+              const phase=document.querySelector('#cabinetTurnPhase')?.textContent || '';
+              return {
+                turn:document.querySelector('#turnText')?.textContent || '',
+                rhythm,active:bar?.dataset.activeSide || '',
+                event:document.querySelector('#events li')?.textContent || '',
+                result,
+                terminal:['PLAYER WINS','BOT WINS','DRAW'].includes(result)
+                  && rhythm==='finished' && phase==='MATCH COMPLETE'
+              };
+            }""")
+            now = time.monotonic()
+            outcome = monitor.observe(now, view)
+            if outcome == "TERMINAL":
+                record["progress_monitor"] = monitor.summary(now)
+                break
+            if outcome == "STALL_HOLD":
+                record["hold_reason"] = "GAMEPLAY_STALL_NO_OBSERVED_PROGRESS"
+                record["last_observed"] = view
+                record["progress_monitor"] = monitor.summary(now)
+                raise RuntimeError("RUST-172 gameplay stall: no observed authoritative progress")
+            if now - began >= 360:
+                record["hold_reason"] = "NATURAL_TERMINAL_TIMEOUT_WITH_PROGRESS"
+                record["last_observed"] = view
+                record["progress_monitor"] = monitor.summary(now)
+                raise TimeoutError("RUST-172 wall-clock bound reached while gameplay continued")
+            page.wait_for_timeout(750)
         observed = page.evaluate("""() => ({
           ...window.__rust168,
           winner: document.querySelector('#gameResult').textContent.trim(),
