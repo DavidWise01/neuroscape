@@ -77,6 +77,8 @@ jobs:
         run: python3 rust/tests/test_key_rotation_rust182.py
       - name: RUST-183 verify persistent revocation ledger ancestry and rollback rejection
         run: python3 rust/tests/test_revocation_ledger_rust183.py
+      - name: RUST-184 qualify local atomic revocation storage and crash recovery
+        run: python3 rust/tests/test_atomic_revocation_rust184.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
