@@ -54,10 +54,10 @@ def reconstitute(prior_claim,replacement_claim,absence_claim,active_claims,
         raise ValueError("REJOIN_ANCESTRY_REWRITE")
     if new["sequence"]<=old["sequence"] or new["records"]<old["records"]:
         raise ValueError("REJOIN_SEQUENCE_ROLLBACK")
-    if new["head_sha256"]!=middle["head_sha256"] or new["records"]!=middle["records"] or new["genesis_key_sha256"]!=middle["genesis_key_sha256"]:
-        raise ValueError("ABSENCE_HISTORY_REWRITE")
     if old["genesis_key_sha256"]!=new["genesis_key_sha256"]:
         raise ValueError("GENESIS_SUBSTITUTION")
+    if new["head_sha256"]!=middle["head_sha256"] or new["records"]!=middle["records"] or new["genesis_key_sha256"]!=middle["genesis_key_sha256"]:
+        raise ValueError("ABSENCE_HISTORY_REWRITE")
     if new["custodian_id"]==old["custodian_id"] or replacement_claim["trusted_key_sha256"]==prior_claim["trusted_key_sha256"]:
         raise ValueError("REJOIN_NOT_A_REPLACEMENT")
     active={}
