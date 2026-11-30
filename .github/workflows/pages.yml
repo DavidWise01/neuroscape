@@ -99,6 +99,8 @@ jobs:
         run: python3 rust/tests/test_historical_witness_rust177.py
       - name: RUST-178 verify historical fork preservation and witness quorum boundaries
         run: python3 rust/tests/test_fork_quorum_rust178.py
+      - name: RUST-179 verify historical identity conservation and repeated testimony rejection
+        run: python3 rust/tests/test_quorum_identity_rust179.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
