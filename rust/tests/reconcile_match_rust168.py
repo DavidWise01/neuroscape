@@ -27,6 +27,15 @@ def verify(receipt=RECEIPT, arcade=ARCADE, expected_commit=None):
         (record.get("real_player_turn_observed") is True, "PLAYER_TURN_NOT_OBSERVED"),
         (record.get("real_cpu_turn_observed") is True, "CPU_TURN_NOT_OBSERVED"),
         (record.get("natural_terminal_observed") is True, "NO_NATURAL_TERMINAL"),
+        (record.get("restart_after_terminal_verified") is True, "RESTART_NOT_VERIFIED"),
+        (isinstance(record.get("progress_monitor"), dict), "MISSING_PROGRESS_TRACE"),
+        (isinstance(record.get("pre_restart_trace_chain_sha256"), str)
+         and len(record["pre_restart_trace_chain_sha256"]) == 64
+         and all(ch in "0123456789abcdef" for ch in record["pre_restart_trace_chain_sha256"]),
+         "INVALID_TRACE_COMMITMENT"),
+        (record.get("pre_restart_trace_chain_sha256") ==
+         (record.get("progress_monitor") or {}).get("trace_chain_sha256"),
+         "RESTART_TRACE_MISMATCH"),
         (record.get("winner") in VALID_RESULTS, "INVALID_GAME_RESULT"),
         (type(record.get("max_observed_turn")) is int and record["max_observed_turn"] >= 2, "INSUFFICIENT_TURNS"),
         (type(record.get("observer_samples")) is int and record["observer_samples"] > 2, "INSUFFICIENT_SAMPLES"),
