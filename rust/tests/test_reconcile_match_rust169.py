@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from reconcile_match_rust168 import verify
+from cabinet_progress_rust172 import ProgressMonitor
 
 COMMIT = "a" * 40
 SOURCE = b"<html>original arcade invariant</html>"
@@ -28,13 +29,19 @@ BASE = {
     "independent_custody_verified": False,
     "browser_errors": [],
     "restart_after_terminal_verified": True,
-    "progress_monitor": {"trace_chain_sha256": "a" * 64},
-    "pre_restart_trace_chain_sha256": "a" * 64,
+    "progress_monitor": {},
+    "pre_restart_trace_chain_sha256": "",
 }
 
 class ReceiptCases(unittest.TestCase):
     def run_case(self, update=None, expected_pass=False, identity=COMMIT, source=SOURCE):
-        record = {**BASE, **(update or {})}
+        monitor=ProgressMonitor()
+        for i in range(3):
+            monitor.observe(float(i),{"turn":f"TURN {i+1} / PLAYER","rhythm":"phase-0",
+                                     "active":"p","event":str(i),"result":""})
+        proof=monitor.summary(3)
+        record = {**BASE, "progress_monitor":proof,
+                  "pre_restart_trace_chain_sha256":proof["trace_chain_sha256"], **(update or {})}
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             receipt = folder / "evidence.json"
