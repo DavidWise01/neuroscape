@@ -94,6 +94,12 @@ class SuccessionCases(unittest.TestCase):
     def test_repeated_intent_rejected(self):
         with self.assertRaisesRegex(ValueError,"REPLAYED_SUCCESSION_INTENT"):
             self.arbitration([self.claim,self.claim])
+    def test_replacement_checkpoint_signature_tamper(self):
+        self.claim["replacement_claim"]["signature_b64"]="bad"
+        with self.assertRaises(ValueError):self.verify()
+    def test_historical_checkpoint_signature_tamper(self):
+        self.fixture.prior["signature_b64"]="bad"
+        with self.assertRaises(ValueError):self.verify()
     def test_signature_tamper(self):
         self.claim["new_signature"]="invalid"
         with self.assertRaises(ValueError):self.verify()
