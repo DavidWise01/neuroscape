@@ -8,6 +8,7 @@ import atexit
 import hashlib
 import json
 import os
+import traceback
 from pathlib import Path
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
@@ -38,7 +39,9 @@ with sync_playwright() as playwright:
     try:
         page = browser.new_page(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
         errors = []
+        failed_requests = []
         page.on("pageerror", lambda err: errors.append(str(err)))
+        page.on("requestfailed", lambda req: failed_requests.append(req.url[:300]))
         page.goto(SOURCE.as_uri(), wait_until="load", timeout=30000)
         page.wait_for_function("() => document.querySelector('#cabinetLampPlayer')?.dataset.lit === 'true'")
         assert page.locator("#gameBoard").count() == 1
@@ -113,5 +116,29 @@ with sync_playwright() as playwright:
         print("RUST-168 PASS: genuine automated match, both sides, final outcome and dark lamps.")
         print("HOLD: deployed Pages and external custody require separate qualification.")
         page.close()
+    except Exception as exc:
+        record.setdefault("hold_reason", type(exc).__name__.upper())
+        record["failure_type"] = type(exc).__name__
+        record["failure_message"] = str(exc)[:1200]
+        record["failure_traceback"] = traceback.format_exc(limit=6)[-3000:]
+        record["browser_errors"] = errors[:10] if "errors" in locals() else []
+        record["failed_requests"] = failed_requests[:15] if "failed_requests" in locals() else []
+        if "page" in locals() and not page.is_closed():
+            try:
+                record.setdefault("last_observed", page.evaluate("""() => ({
+                  turn: document.querySelector('#turnText')?.textContent || null,
+                  rhythm: document.querySelector('#turnbar')?.dataset.rhythm || null,
+                  active: document.querySelector('#turnbar')?.dataset.activeSide || null,
+                  phase: document.querySelector('#cabinetTurnPhase')?.textContent || null,
+                  result: document.querySelector('#gameResult')?.textContent || null,
+                  lamps: [document.querySelector('#cabinetLampPlayer')?.dataset.lit,
+                          document.querySelector('#cabinetLampCpu')?.dataset.lit],
+                  observer: window.__rust168 || null
+                })"""))
+                page.screenshot(path=str(ROOT / "rust/tests/.rust171-arcade-hold.png"), full_page=False, timeout=5000)
+                record["screenshot_on_failure"] = ".rust171-arcade-hold.png"
+            except Exception as snapshot_exc:
+                record["snapshot_error"] = str(snapshot_exc)[:300]
+        raise
     finally:
         browser.close()
