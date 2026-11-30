@@ -27,6 +27,9 @@ BASE = {
     "live_pages_verified": False,
     "independent_custody_verified": False,
     "browser_errors": [],
+    "restart_after_terminal_verified": True,
+    "progress_monitor": {"trace_chain_sha256": "a" * 64},
+    "pre_restart_trace_chain_sha256": "a" * 64,
 }
 
 class ReceiptCases(unittest.TestCase):
@@ -64,6 +67,12 @@ class ReceiptCases(unittest.TestCase):
         self.run_case({"live_pages_verified": True})
     def test_browser_exception(self):
         self.run_case({"browser_errors": ["uncaught exception"]})
+    def test_restart_not_verified(self):
+        self.run_case({"restart_after_terminal_verified": False})
+    def test_trace_mismatch(self):
+        self.run_case({"pre_restart_trace_chain_sha256": "b" * 64})
+    def test_missing_progress_trace(self):
+        self.run_case({"progress_monitor": None})
     def test_status_hold(self):
         self.run_case({"status": "HOLD"})
     def test_no_custody_overclaim(self):
