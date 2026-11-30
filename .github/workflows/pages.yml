@@ -87,6 +87,8 @@ jobs:
         run: python3 rust/tests/test_reconcile_match_rust169.py
       - name: RUST-172 verify bounded gameplay progress classifications
         run: python3 rust/tests/test_cabinet_progress_rust172.py
+      - name: RUST-173 test SHA-256 temporal trace and restart evidence
+        run: python3 rust/tests/test_temporal_stall_rust173.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
