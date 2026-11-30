@@ -21,6 +21,8 @@ class ProgressMonitor:
     samples: deque = field(default_factory=lambda: deque(maxlen=64))
     trace_chain: str = "0" * 64
     sample_count: int = 0
+    retained_prefix_sha256: str = "0" * 64
+    retained_chain: deque = field(default_factory=lambda: deque(maxlen=64))
 
     def observe(self, now: float, view: dict) -> str:
         if self.started_at is None:
@@ -44,7 +46,10 @@ class ProgressMonitor:
         serialized = json.dumps(sample, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
         self.trace_chain = hashlib.sha256(bytes.fromhex(self.trace_chain) + serialized).hexdigest()
         self.sample_count += 1
+        if len(self.samples) == 64:
+            self.retained_prefix_sha256 = self.retained_chain.popleft()
         self.samples.append(sample)
+        self.retained_chain.append(self.trace_chain)
         if view.get("terminal"):
             return "TERMINAL"
         if now - self.last_progress_at >= self.stall_seconds:
@@ -55,6 +60,8 @@ class ProgressMonitor:
         return {
             "changes": self.changes,
             "sample_count_total": self.sample_count,
+            "retained_prefix_sha256": self.retained_prefix_sha256,
+            "retained_start_index": self.sample_count - len(self.samples),
             "trace_chain_sha256": self.trace_chain,
             "trace_scope": "local_observation_only_not_external_custody",
             "sample_count_retained": len(self.samples),
