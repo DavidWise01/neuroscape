@@ -43,6 +43,10 @@ def qualify_ballots(claim,ballots,prior_claim,absence_claim,registry,
         _hash(k,"REVOKED_KEY")
     signed=verify_succession(claim,prior_claim,absence_claim,registry,stable_id,pinned_prior)
     payload=claim["intent"]
+    # The retiring key must match the previously registered historical seat.
+    incumbent=identities.get(stable_id)
+    if not isinstance(incumbent,dict) or incumbent.get("key_sha256")!=payload["old_key_sha256"]:
+        raise ValueError("INCUMBENT_HISTORICAL_KEY_MISMATCH")
     if payload["new_key_sha256"] in revoked_keys:
         raise ValueError("REVOKED_SUCCESSOR_KEY")
     authorizers=[]
