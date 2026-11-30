@@ -105,6 +105,8 @@ jobs:
         run: python3 rust/tests/test_custody_survivability_rust196.py
       - name: RUST-197 qualify pinned external recovery receipts and custody provenance
         run: python3 rust/tests/test_external_recovery_rust197.py
+      - name: RUST-198 verify historical recovery chains and fresh witness challenges
+        run: python3 rust/tests/test_recovery_chain_rust198.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
