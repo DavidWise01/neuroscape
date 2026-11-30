@@ -67,7 +67,6 @@ class CustodyCases(unittest.TestCase):
         a=copy.deepcopy(self.base.snapshot)
         a["archive_sha256"]="e"*64
         self.claims[3]=self.base.claim(3,a)
-        self.registry["witnesses"]["witness-3"]["anchor_sha256"]=self.base.outside if False else __import__("hashlib").sha256(__import__("json").dumps(a,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
         # Use the project's canonical SHA to match the exact signature payload.
         from reconcile_external_trace_rust175 import canonical
         import hashlib
