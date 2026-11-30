@@ -14,6 +14,7 @@ from reconcile_external_trace_rust175 import canonical
 
 HEX64=re.compile(r"^[a-f0-9]{64}$")
 RUN=re.compile(r"^[1-9][0-9]*$")
+COMMIT=re.compile(r"^[a-f0-9]{40}$|^[a-f0-9]{64}$")
 def digest(obj):
     return hashlib.sha256(canonical(obj)).hexdigest()
 def require_hash(x,reason):
@@ -24,7 +25,8 @@ def make_checkpoint(run_id,controller_id,source_commit,trace_sha256,parent_sha25
         raise ValueError("INVALID_RUN_ID")
     if not isinstance(controller_id,str) or not controller_id.strip():
         raise ValueError("INVALID_CONTROLLER")
-    require_hash(source_commit,"INVALID_SOURCE_COMMIT")
+    if not isinstance(source_commit,str) or not COMMIT.fullmatch(source_commit):
+        raise ValueError("INVALID_SOURCE_COMMIT")
     require_hash(trace_sha256,"INVALID_TRACE_SHA256")
     if parent_sha256 is not None:
         require_hash(parent_sha256,"INVALID_PARENT")
