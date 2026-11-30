@@ -91,6 +91,8 @@ jobs:
         run: python3 rust/tests/test_temporal_stall_rust173.py
       - name: RUST-174 verify pinned-prefix replay and tamper rejection
         run: python3 rust/tests/test_replay_trace_rust174.py
+      - name: RUST-175 test separately pinned trace witness conflicts
+        run: python3 rust/tests/test_external_trace_rust175.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
