@@ -112,6 +112,10 @@ class QuorumCases(unittest.TestCase):
         r=self.arbitration([{"claim":self.claim,"ballots":self.ballots}])
         self.assertFalse(r["succession_finality_verified"])
         self.assertIsNone(r["selected_successor"])
+    def test_incumbent_historical_key_mismatch_rejected(self):
+        self.fixture.fixture.registry["identities"]["id-0"]["key_sha256"]="f"*64
+        with self.assertRaisesRegex(ValueError,"INCUMBENT_HISTORICAL_KEY_MISMATCH"):
+            self.check()
     def test_below_three_required_rejected(self):
         f=self.fixture.fixture
         with self.assertRaisesRegex(ValueError,"INSUFFICIENT_REQUIRED_QUORUM"):
