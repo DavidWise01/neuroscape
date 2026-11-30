@@ -125,6 +125,8 @@ jobs:
         run: python3 rust/tests/test_succession_authority_rust190.py
       - name: RUST-191 qualify historical witness signed succession quorum and fork retention
         run: python3 rust/tests/test_succession_quorum_rust191.py
+      - name: RUST-192 qualify immutable succession epochs and retired-key continuity
+        run: python3 rust/tests/test_succession_epoch_rust192.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
