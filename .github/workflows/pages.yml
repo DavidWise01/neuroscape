@@ -141,6 +141,8 @@ jobs:
         run: python3 rust/tests/test_recovery_chain_rust198.py
       - name: RUST-199 verify signed challenge issuance and consumed nonce ancestry
         run: python3 rust/tests/test_issued_challenge_rust199.py
+      - name: RUST-200 qualify atomic signed challenge consumption and high-water recovery
+        run: python3 rust/tests/test_atomic_challenge_rust200.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
