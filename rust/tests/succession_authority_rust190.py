@@ -8,6 +8,7 @@ required for protection against coordinated re-signing.
 import hashlib
 from reconcile_external_trace_rust175 import canonical
 from key_rotation_rust182 import _hash,_verify
+from custodian_rejoin_rust189 import _verified
 
 INTENT_KEYS={"schema","stable_id","prior_checkpoint_sha256","absence_head_sha256",
              "old_key_sha256","new_key_sha256","replacement_custodian_id",
@@ -46,6 +47,11 @@ def verify_succession(claim,prior_claim,absence_claim,registry,stable_id,pinned_
         raise ValueError("INVALID_SUCCESSION_IDENTITY")
     if not isinstance(registry,dict) or stable_id not in registry.get("identities",{}):
         raise ValueError("UNREGISTERED_SUCCESSION_IDENTITY")
+    # Authenticate the old, absence-window and replacement checkpoints too;
+    # signing an intent alone must not bless an unsigned successor document.
+    _verified(prior_claim)
+    _verified(absence_claim)
+    _verified(claim["replacement_claim"])
     prior=prior_claim["document"]
     absent=absence_claim["document"]
     newclaim=claim["replacement_claim"]
