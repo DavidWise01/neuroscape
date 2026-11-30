@@ -95,7 +95,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rust168-full-match-pages-${{ github.run_id }}
-          path: rust/tests/.rust168-end-to-end.json
+          path: |
+            rust/tests/.rust168-end-to-end.json
+            rust/tests/.rust171-arcade-hold.png
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 90
