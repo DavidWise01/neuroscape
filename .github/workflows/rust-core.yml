@@ -99,6 +99,8 @@ jobs:
         run: python3 rust/tests/test_atomic_epoch_rust193.py
       - name: RUST-194 replay complete signed succession evidence and recovery parity
         run: python3 rust/tests/test_evidence_archive_rust194.py
+      - name: RUST-195 qualify signed cross-archive anchors and split-brain reconciliation
+        run: python3 rust/tests/test_cross_archive_rust195.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
