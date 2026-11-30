@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from replay_trace_rust174 import replay_window
 
 ROOT = Path(__file__).resolve().parents[2]
 RECEIPT = ROOT / "rust/tests/.rust168-end-to-end.json"
@@ -46,6 +47,7 @@ def verify(receipt=RECEIPT, arcade=ARCADE, expected_commit=None):
     for passed, reason in checks:
         if not passed:
             raise ValueError(reason)
+    replay_window(record["progress_monitor"])
     return record
 
 if __name__ == "__main__":
