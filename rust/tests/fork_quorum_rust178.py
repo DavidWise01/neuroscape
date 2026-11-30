@@ -44,6 +44,7 @@ def arbitrate(ancestor, branches, witnesses, trusted_pins, quorum=3):
         raise ValueError("DUPLICATE_BRANCH")
     votes={h:{} for h in branch_hashes}
     seen_ids=set()
+    pinned_controllers=set()
     for witness in witnesses:
         if not isinstance(witness,dict) or set(witness)!={"witness_id","controller_id","branch_sha256"}:
             raise ValueError("INVALID_WITNESS_SCHEMA")
@@ -62,8 +63,9 @@ def arbitrate(ancestor, branches, witnesses, trusted_pins, quorum=3):
             require_hash(trusted_pins[wid],"INVALID_TRUSTED_PIN")
             if trusted_pins[wid]!=claim:
                 raise ValueError("REPLACED_OR_CONFLICTING_WITNESS_PIN")
-            if ctl in votes[claim]:
+            if ctl in pinned_controllers:
                 raise ValueError("SAME_CONTROLLER_DOUBLE_COUNT")
+            pinned_controllers.add(ctl)
             votes[claim][ctl]=wid
     unknown=set(trusted_pins)-seen_ids
     if unknown:
