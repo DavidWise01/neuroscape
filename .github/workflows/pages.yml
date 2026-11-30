@@ -95,6 +95,8 @@ jobs:
         run: python3 rust/tests/test_external_trace_rust175.py
       - name: RUST-176 qualify previous-run witness ancestry and controller separation
         run: python3 rust/tests/test_provenance_rust176.py
+      - name: RUST-177 verify historical pin continuity and fork rejection
+        run: python3 rust/tests/test_historical_witness_rust177.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
