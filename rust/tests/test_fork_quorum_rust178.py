@@ -23,8 +23,7 @@ class ForkCases(unittest.TestCase):
         r,b,v,p=fixture();out=arbitrate(r,b,v,{})
         self.assertEqual(out["status"],"HOLD_NO_QUALIFIED_QUORUM")
     def test_two_witnesses_insufficient(self):
-        r,b,v,p=fixture();out=arbitrate(r,b,v,p | {"ghost":"a"*64} if False else
-                                           {k:p[k] for k in list(p)[:2]})
+        r,b,v,p=fixture();out=arbitrate(r,b,v,{k:p[k] for k in list(p)[:2]})
         self.assertEqual(out["status"],"HOLD_NO_QUALIFIED_QUORUM")
     def test_competing_quorums_retained(self):
         r,b,v,p=fixture()
