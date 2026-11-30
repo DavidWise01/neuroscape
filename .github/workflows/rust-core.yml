@@ -87,6 +87,8 @@ jobs:
         run: python3 rust/tests/test_multi_custodian_rust187.py
       - name: RUST-188 qualify signed custodian survivability and minority fork boundaries
         run: python3 rust/tests/test_custodian_survivability_rust188.py
+      - name: RUST-189 qualify signed custodian rejoin and historical identity conservation
+        run: python3 rust/tests/test_custodian_rejoin_rust189.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
