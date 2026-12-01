@@ -191,6 +191,8 @@ jobs:
         run: python3 rust/tests/test_inheritance_sessions_rust223.py
       - name: RUST-224 qualify original inheritance witness survival and failover HOLD
         run: python3 rust/tests/test_inheritance_failover_rust224.py
+      - name: RUST-225 qualify dual-signed inheritance witness succession and disputed claims HOLD
+        run: python3 rust/tests/test_inheritance_succession_rust225.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
