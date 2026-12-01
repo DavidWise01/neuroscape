@@ -163,6 +163,8 @@ jobs:
         run: python3 rust/tests/test_inheritance_succession_rust225.py
       - name: RUST-226 replay multi-epoch inheritance witness succession and contested HOLD
         run: python3 rust/tests/test_inheritance_succession_epochs_rust226.py
+      - name: RUST-227 qualify signed inheritance succession finality and contested custody HOLD
+        run: python3 rust/tests/test_inheritance_succession_finality_rust227.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
