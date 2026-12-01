@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RUST-231 | Temporal Rejoin Finality</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#30234c 0,#111529 50%,#060a10 100%);color:#e9f7fd;font:16px system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:32px 20px}h1{font-size:clamp(30px,5vw,56px);margin:18px 0}p,small{color:#afc1d3}a{color:#6fe9f2}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.hold{border:1px solid #ffb46b;color:#ffd59c;border-radius:40px;padding:8px 15px;font-weight:800;letter-spacing:2px}.screen{background:#0c1223;border:2px solid #63e9e8;border-radius:20px;padding:24px;box-shadow:0 0 35px #12eaff38,inset 0 0 36px #02e5ff12}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stage{border:1px solid #b391ef;padding:20px;text-align:center;border-radius:15px;background:linear-gradient(140deg,#18213b,#27172e)}.stage strong{display:block;color:#ffc98f;font-size:32px}pre{overflow:auto;color:#c6fff1;line-height:1.65}.warning{border:1px solid #ffc17f;background:#32231633;padding:15px;border-radius:12px}footer{margin:30px 0;line-height:2}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style></head>
+<body><main><div class="top"><small>NEUROSCAPE · CROSS-SESSION QUALIFICATION · RUST-231</small><span class="hold">HOLD</span></div>
+<h1>Temporal Rejoin Finality</h1><p>Observe a frozen sequence of rejoin commitments. Signed sessions inherit prior history. An attacker who can rewrite both local evidence and external pins is not defeated by this simulation.</p>
+<div class="screen"><h2>Three visible temporal cubits</h2><div class="grid"><div class="stage"><strong>01</strong>PAST<br><small>External history pinned</small></div><div class="stage"><strong>02</strong>PRESENT<br><small>Challenge consumed</small></div><div class="stage"><strong>03</strong>FUTURE<br><small>Rejoin remains HOLD</small></div></div>
+<div class="warning"><strong>Historical highwater:</strong> immutable outside the qualification model. No active successor. No recovery authorization. Split-brain receipts remain visible.</div>
+<pre>..||...| - 9 + 1 ; neon
+{ HISTORY [ REJOIN ( FINALITY ) ] }
+229 : HISTORICAL CUSTODIAN SURVIVAL
+230 : FROZEN REJOIN AND SPLIT-BRAIN
+231 : CROSS-SESSION FINALITY
+STATUS : HOLD
+INDEPENDENT CUSTODY : UNVERIFIED</pre></div>
+<footer><a href="./">Return to the preserved arcade</a> · <a href="rust-230.html">RUST-230 chamber</a> · <a href="https://github.com/DavidWise01/neuroscape/blob/main/rust/tests/inheritance_rejoin_sessions_rust231.py">RUST-231 verifier</a><p>Hegemonic. Diodic. Temporal.</p></footer></main></body></html>
