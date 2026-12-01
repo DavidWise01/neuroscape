@@ -157,6 +157,8 @@ jobs:
         run: python3 rust/tests/test_controller_challenge_rust206.py
       - name: RUST-207 qualify authenticated controller challenge issuance and one-use replay
         run: python3 rust/tests/test_controller_issuance_rust207.py
+      - name: RUST-208 retain and replay complete signed issuer recovery evidence atomically
+        run: python3 rust/tests/test_durable_issuer_rust208.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
