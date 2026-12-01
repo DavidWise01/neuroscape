@@ -46,6 +46,8 @@ def reconcile(qualification_args,original_epoch_heads,
     historical=baseline["epoch_history"]
     expected={str(x["epoch"]):x["epoch_head_sha256"] for x in historical}
     seen=set();challenge_seen=set();claims=[];branches=defaultdict(set)
+    for item in historical:
+        branches[(item["epoch"],item["epoch_head_sha256"],item["previous_epoch_sha256"])].add("FROZEN_ORIGINAL")
     for envelope in signed_historical_receipts:
         if not isinstance(envelope,dict) or set(envelope)!=SIGNED:
             raise ValueError("RUST255_INVALID_SIGNED_HISTORICAL_RECEIPT")
