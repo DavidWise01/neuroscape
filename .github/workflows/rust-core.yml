@@ -34,6 +34,9 @@ jobs:
       - name: RUST-236 atomic consumption crash recovery and highwater qualification
         working-directory: .
         run: python3 rust/tests/test_atomic_consumption_store_rust236.py
+      - name: RUST-237 local commit and external receipt finality reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_transaction_finality_rust237.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
