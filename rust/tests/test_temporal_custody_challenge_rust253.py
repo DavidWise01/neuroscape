@@ -105,7 +105,8 @@ class TemporalCustodyCases(unittest.TestCase):
         for item in self.issued:
             if item["epoch"]==2:
                 item["epoch"]=3
-        self.assertEqual(self.check()["status"],"HOLD_RUST253_MISSING_OUTSIDE_ISSUANCE_PINS")
+        with self.assertRaisesRegex(ValueError,"RUST253_DUPLICATE_OR_UNISSUED_RESPONSE"):
+            self.check()
     def test_frozen_epoch_ancestry_conflict_holds(self):
         for item in self.issued:item["previous_epoch_sha256"]="f"*64
         self.pins={f'{d["epoch"]}:{d["custodian_id"]}':sha(canonical(d)) for d in self.issued}
