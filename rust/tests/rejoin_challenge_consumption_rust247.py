@@ -104,8 +104,8 @@ def inspect(path,frozen_head=None,frozen_generation=None):
 def consume(path,rust246_args,expected_head,expected_generation,fail_at=None):
     """Authenticates rejoin before local compare-and-swap consumption."""
     _hash(expected_head,"EXPECTED_HEAD")
-    if type(expected_generation) is not int or expected_generation<0 or
-        fail_at not in (None,"before_replace","after_replace"):
+    if (type(expected_generation) is not int or expected_generation<0 or
+        fail_at not in (None,"before_replace","after_replace")):
         raise ValueError("RUST247_INVALID_TRANSACTION")
     if not isinstance(rust246_args,dict):raise ValueError("RUST247_INVALID_REJOIN_ARGS")
     result=qualify_rejoin(**rust246_args)
