@@ -42,7 +42,7 @@ class SuccessionFinalityCases(unittest.TestCase):
         replay=b.check()
         self.doc=statement("neuroscape-inheritance-succession",b.pin,
             digest(b.epochs),digest(replay["contested"]),b.base.base.fixed,
-            b.base.base.base.external_pin,self.prior,"e"*64,len(b.epochs))
+            b.base.base.base.base.external_pin,self.prior,"e"*64,len(b.epochs))
         self.fixed_pin=digest(self.doc)
         self.claims=[self.sign(i) for i in range(3)]
     def sign(self,i,doc=None):
@@ -59,7 +59,7 @@ class SuccessionFinalityCases(unittest.TestCase):
     def check(self,consumed=()):
         b=self.base
         return qualify(b.base.base.sessions,b.base.base.fixed,
-           b.base.base.base.external_pin,b.epochs,b.pin,self.claims,self.roots,
+           b.base.base.base.base.external_pin,b.epochs,b.pin,self.claims,self.roots,
            self.fixed_pin,self.prior,consumed)
     def test_three_signed_finalities_hold(self):
         r=self.check()
