@@ -131,6 +131,8 @@ jobs:
         run: python3 rust/tests/test_issuer_checkpoint_rust209.py
       - name: RUST-210 verify HTTPS retrieved checkpoint pins and signed issuer archive replay
         run: python3 rust/tests/test_checkpoint_retrieval_rust210.py
+      - name: RUST-211 qualify cross-session custody pinning and signed archive replay
+        run: python3 rust/tests/test_custody_sessions_rust211.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
