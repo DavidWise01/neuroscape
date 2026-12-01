@@ -68,7 +68,7 @@ class RevocationTimeCases(unittest.TestCase):
         self.revocations[0]["signature_b64"]="forged"
         with self.assertRaises(ValueError):self.check()
     def test_revocation_parent_reversal(self):
-        self.doc["previous_revocation_sha256"]="f"*64
+        self.revocations[0]["statement"]["previous_revocation_sha256"]="f"*64
         with self.assertRaisesRegex(ValueError,"RUST242_REVOCATION_ANCESTRY_CONFLICT"):
             self.check()
     def test_historical_identity_repin_detected(self):
