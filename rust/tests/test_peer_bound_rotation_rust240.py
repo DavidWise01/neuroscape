@@ -83,7 +83,8 @@ class SocketAndRotationCases(unittest.TestCase):
         self.assertEqual(self.qualify()["status"],"HOLD_RUST240_ROTATION_ANCESTRY_CONFLICT")
     def test_statement_change(self):
         self.doc["challenge_sha256"]="f"*64
-        self.assertEqual(self.qualify()["status"],"HOLD_RUST240_ROTATION_STATEMENT_CONFLICT")
+        with self.assertRaisesRegex(ValueError,"ED25519_SIGNATURE_INVALID"):
+            self.qualify()
     def test_reused_key_rotation_rejected(self):
         with self.assertRaisesRegex(ValueError,"RUST240_UNCHANGED_KEY"):
             rotation_statement("custodian-a",self.old_pin,self.old_pin,
