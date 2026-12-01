@@ -76,8 +76,8 @@ def qualify_controller_challenge(sessions,session_pin,attestations,trust_roots,
         observed.append({"publisher_id":pid,"controller_claim":d["controller_id"],
                          "checkpoint_sha256":d["checkpoint_sha256"],
                          "statement_sha256":digest(d)})
-        branches.setdefault(d["checkpoint_sha256"],[]).append(pid)
-    branch_list=[{"checkpoint_sha256":key,"publishers":sorted(ids)} for key,ids in sorted(branches.items())]
+        branches.setdefault(d["session_sha256"],[]).append(pid)
+    branch_list=[{"session_sha256":key,"publishers":sorted(ids)} for key,ids in sorted(branches.items())]
     shared_controllers=len({v["controller_claim"] for v in observed})!=len(observed)
     split=len(branch_list)>1
     if split:status="HOLD_SIGNED_CONTROLLER_CHECKPOINT_SPLIT"
