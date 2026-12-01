@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RUST-230 | Frozen Historical Rejoin</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#292347,#0b101b 55%,#05070c);color:#eaf7fb;font:16px system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:32px 20px}a{color:#74f3ef}h1{font-size:clamp(32px,5vw,56px);margin:16px 0}small,p{color:#afc0d2}.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.hold{padding:8px 15px;border:1px solid #f2b35a;color:#ffd08e;border-radius:100px;font-weight:800;letter-spacing:2px}.panel{padding:22px;border:2px solid #6ae9ea;box-shadow:0 0 34px #21d4ef33,inset 0 0 25px #21d4ef14;background:#0b1221;border-radius:20px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.cube{border:1px solid #b697fb;background:linear-gradient(135deg,#162138,#27172f);border-radius:14px;padding:20px;text-align:center}.cube strong{display:block;font-size:28px;color:#ffca84}.fork{border:1px solid #ffb66c;border-radius:12px;padding:18px;margin-top:18px;background:#36201850}pre{overflow:auto;color:#bafcf5;line-height:1.6}footer{margin-top:26px;line-height:2}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style></head>
+<body><main><div class="bar"><small>NEUROSCAPE · OBSERVATION ONLY · RUST-230</small><span class="hold">HOLD</span></div>
+<h1>Frozen Historical Rejoin<br> &amp; Split-Brain Reconciliation</h1><p>A returning custodian must preserve the original externally retained receipt, the frozen checkpoint and its rejoin ancestry. Signed conflicts remain observable; they never authorize recovery.</p>
+<section class="panel"><h2>Three-custodian history</h2><div class="grid"><div class="cube"><strong>01</strong>Historical custodian<br><small>Original receipt preserved</small></div><div class="cube"><strong>02</strong>Surviving custodian<br><small>Frozen highwater preserved</small></div><div class="cube"><strong>03</strong>Returning custodian<br><small>Rejoin challenged</small></div></div>
+<div class="fork"><strong>Split-brain rule</strong><p>Conflicting signed branches remain distinct. Neither a fresh local signature nor replacement of an outside pin establishes independent authority.</p></div>
+<pre>..||...| - 9 + 1 ; neon
+{ SURVIVAL [ REJOIN ( RECONCILIATION ) ] }
+228 : EXTERNAL ROLLBACK
+229 : HISTORICAL SURVIVAL
+230 : FROZEN REJOIN
+RETURNING WITNESS : OBSERVE ONLY
+RECOVERY AUTHORITY : NONE
+STATUS             : HOLD</pre></section>
+<footer><a href="./">Return to preserved turn-based arcade</a> · <a href="https://github.com/DavidWise01/neuroscape/blob/main/rust/tests/inheritance_custody_rejoin_rust230.py">Verifier source</a> · <a href="https://github.com/DavidWise01/neuroscape/actions/workflows/rust-core.yml">Rust Core CI</a><p>Hegemonic. Diodic. Temporal.</p></footer></main></body></html>
