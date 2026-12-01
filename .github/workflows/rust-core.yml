@@ -155,6 +155,8 @@ jobs:
         run: python3 rust/tests/test_finality_inheritance_rust221.py
       - name: RUST-222 verify pinned HTTPS inheritance finality and historical replay HOLD
         run: python3 rust/tests/test_inheritance_acquisition_rust222.py
+      - name: RUST-223 verify cross-session inheritance custody and frozen witness policy HOLD
+        run: python3 rust/tests/test_inheritance_sessions_rust223.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
