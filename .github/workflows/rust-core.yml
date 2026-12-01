@@ -52,6 +52,9 @@ jobs:
       - name: RUST-242 revocation-effective sequence and frozen successor finality
         working-directory: .
         run: python3 rust/tests/test_revocation_time_finality_rust242.py
+      - name: RUST-243 persistent revocation register and successor admission HOLD
+        working-directory: .
+        run: python3 rust/tests/test_persistent_revocation_register_rust243.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
