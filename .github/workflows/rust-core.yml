@@ -175,6 +175,8 @@ jobs:
         run: python3 rust/tests/test_inheritance_rejoin_sessions_rust231.py
       - name: RUST-232 qualify surviving cross-session witness quorum and external pins HOLD
         run: python3 rust/tests/test_inheritance_rejoin_quorum_rust232.py
+      - name: RUST-233 challenge coordinated repinning and independently pinned custody claims HOLD
+        run: python3 rust/tests/test_inheritance_quorum_provenance_rust233.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
