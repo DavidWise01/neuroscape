@@ -169,6 +169,8 @@ jobs:
         run: python3 rust/tests/test_inheritance_custody_finality_rust228.py
       - name: RUST-229 reconcile surviving historical custodian receipts and preserve HOLD
         run: python3 rust/tests/test_inheritance_custody_survival_rust229.py
+      - name: RUST-230 verify historical custodian rejoin and split-brain HOLD
+        run: python3 rust/tests/test_inheritance_custody_rejoin_rust230.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
