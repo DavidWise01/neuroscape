@@ -149,6 +149,8 @@ jobs:
         run: python3 rust/tests/test_finality_failover_rust218.py
       - name: RUST-219 qualify dual-signed finality witness succession and contested branches HOLD
         run: python3 rust/tests/test_finality_succession_rust219.py
+      - name: RUST-220 replay multi-epoch finality witness succession and contested HOLD
+        run: python3 rust/tests/test_finality_succession_epochs_rust220.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
