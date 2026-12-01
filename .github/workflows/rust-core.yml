@@ -61,6 +61,9 @@ jobs:
       - name: RUST-245 historical signed checkpoint quorum survival and fork reconciliation
         working-directory: .
         run: python3 rust/tests/test_historical_quorum_survival_rust245.py
+      - name: RUST-246 historical minority rejoin and surviving-quorum reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_historical_custodian_rejoin_rust246.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
