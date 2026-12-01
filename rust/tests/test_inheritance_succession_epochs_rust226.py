@@ -24,7 +24,7 @@ class InheritanceEpochCases(unittest.TestCase):
              copy.deepcopy(self.base.roots if roots is None else roots))
     def check(self,head=None):
         return replay_epochs(self.base.base.sessions,self.base.base.fixed,
-             self.base.base.base.external_pin,self.epochs,
+             self.base.base.base.base.external_pin,self.epochs,
              self.pin if head is None else head)
     def test_two_epochs_signature_replay_stays_hold(self):
         r=self.check()
@@ -90,7 +90,7 @@ class InheritanceEpochCases(unittest.TestCase):
     def test_fixed_historical_acquisition_head_rejected(self):
         with self.assertRaises(ValueError):
             replay_epochs(self.base.base.sessions,"f"*64,
-                          self.base.base.base.external_pin,self.epochs,self.pin)
+                          self.base.base.base.base.external_pin,self.epochs,self.pin)
     def test_corrupted_old_acquisition_receipt_rejected(self):
         self.base.base.sessions[0]["observations"][0]["retrieved_bytes"]=0
         with self.assertRaises(ValueError):self.check()
