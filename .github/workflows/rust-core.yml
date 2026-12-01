@@ -55,6 +55,9 @@ jobs:
       - name: RUST-243 persistent revocation register and successor admission HOLD
         working-directory: .
         run: python3 rust/tests/test_persistent_revocation_register_rust243.py
+      - name: RUST-244 independently pinned revocation highwater reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_revocation_highwater_rust244.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
