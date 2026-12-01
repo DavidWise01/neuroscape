@@ -169,6 +169,8 @@ jobs:
         run: python3 rust/tests/test_custody_failover_rust212.py
       - name: RUST-213 qualify dual-signed custodian succession without authority transfer
         run: python3 rust/tests/test_custody_succession_rust213.py
+      - name: RUST-214 replay multi-epoch dual-signed succession and contested history HOLD
+        run: python3 rust/tests/test_succession_epochs_rust214.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
