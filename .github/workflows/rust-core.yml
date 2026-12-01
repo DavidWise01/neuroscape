@@ -73,6 +73,9 @@ jobs:
       - name: RUST-249 archived acknowledgment durability and withdrawal reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_ack_survival_rust249.py
+      - name: RUST-250 exact frozen-pin external receipt restoration and crash recovery
+        working-directory: .
+        run: python3 rust/tests/test_external_receipt_restoration_rust250.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
