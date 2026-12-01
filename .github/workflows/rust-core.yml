@@ -91,6 +91,9 @@ jobs:
       - name: RUST-255 cross-epoch historical fork survival and withdrawn issuer testimony
         working-directory: .
         run: python3 rust/tests/test_issuer_fork_survival_rust255.py
+      - name: RUST-256 historical issuer rejoin and frozen minority fork persistence
+        working-directory: .
+        run: python3 rust/tests/test_historical_fork_rejoin_rust256.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
