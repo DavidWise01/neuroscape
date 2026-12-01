@@ -67,6 +67,9 @@ jobs:
       - name: RUST-247 cross-session rejoin challenge consumption and persistent replay
         working-directory: .
         run: python3 rust/tests/test_rejoin_challenge_consumption_rust247.py
+      - name: RUST-248 signed consumption anchor crash-window and minority preservation
+        working-directory: .
+        run: python3 rust/tests/test_external_consumption_anchor_rust248.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
