@@ -79,6 +79,9 @@ jobs:
       - name: RUST-251 restoration source provenance and anti-laundering qualification
         working-directory: .
         run: python3 rust/tests/test_restoration_source_provenance_rust251.py
+      - name: RUST-252 custody separation and collusion-resistant provenance claims
+        working-directory: .
+        run: python3 rust/tests/test_custody_separation_rust252.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
