@@ -100,7 +100,7 @@ class ChainedEpochCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"RUST254_DUPLICATE_OR_UNKNOWN_ISSUER"):self.check()
     def test_replayed_issuer_challenge(self):
         with self.assertRaisesRegex(ValueError,"RUST254_REPLAYED_ISSUER_CHALLENGE"):
-            self.check(consumed_challenges=["0"*62+"02bd"]) # 701 decimal = 0x2bd
+            self.check(consumed_challenges=[format(701,"064x")])
     def test_source_response_signature_forged(self):
         self.f.responses[0]["signature_b64"]="forged"
         with self.assertRaises(ValueError):self.check()
