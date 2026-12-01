@@ -30,14 +30,14 @@ class FinalityFailoverCases(unittest.TestCase):
     def take(self,name,sequence,parent):
         a=self.base;b=a.base
         result=acquire_session(b.base.base.base.sessions,b.base.base.base.fixed,
-            b.base.base.base.base.pin,b.base.epochs,b.base.fixed,
+            b.base.base.base.base.base.pin,b.base.epochs,b.base.fixed,
             a.sources,a.pins,b.roots,b.pin,b.parent,name,sequence,parent,a.fetch)
         self.assertTrue(result["historical_signatures_reverified"])
         return result["receipt"]
     def check(self,available=None,pin=None,checkpoint=None):
         a=self.base;b=a.base
         return qualify_survivors(b.base.base.base.sessions,b.base.base.base.fixed,
-            b.base.base.base.base.pin if checkpoint is None else checkpoint,
+            b.base.base.base.base.base.pin if checkpoint is None else checkpoint,
             b.base.epochs,b.base.fixed,self.history,self.fixed if pin is None else pin,
             b.pin,b.parent,
             ["witness-0","witness-1","witness-2"] if available is None else available,
@@ -107,7 +107,7 @@ class FinalityFailoverCases(unittest.TestCase):
         self.history.pop(0)
         with self.assertRaises(ValueError):self.check()
     def test_historical_epoch_signature_mutation_rejected(self):
-        self.base.base.base.epochs[0]["claim_set"][0]["successor_signature_b64"]="forged"
+        self.base.base.epochs[0]["claim_set"][0]["successor_signature_b64"]="forged"
         with self.assertRaises(ValueError):self.check()
     def test_fixture_is_not_live_independent_custody(self):
         r=self.check()
