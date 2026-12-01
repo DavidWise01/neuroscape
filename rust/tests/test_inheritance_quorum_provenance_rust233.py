@@ -31,7 +31,7 @@ class CustodyProvenanceCases(unittest.TestCase):
     def tearDown(self):self.base.tearDown()
     def sign(self,i,doc):
         key,pub,_=self.keys[i]
-        folder=Path(self.base.base.base.base.base.tmp.name)
+        folder=Path(self.base.base.base.base.base.base.tmp.name)
         inp=folder/f"rust233-{i}.bin";out=folder/f"rust233-{i}.sig"
         inp.write_bytes(canonical(doc))
         subprocess.run(["openssl","pkeyutl","-sign","-inkey",str(key),
