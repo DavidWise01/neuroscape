@@ -31,6 +31,9 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Rust tests
         run: cargo test --all-targets --locked
+      - name: RUST-236 atomic consumption crash recovery and highwater qualification
+        working-directory: .
+        run: python3 rust/tests/test_atomic_consumption_store_rust236.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
