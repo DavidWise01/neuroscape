@@ -20,7 +20,7 @@ class CustodyIssuanceCases(unittest.TestCase):
                        frozen_custody_pins=b.pins,original_key_pins=b.roots)
         self.roots=b.roots;self.keys=b.keys;self.parent="0"*64
         self.docs=[issuance(f"witness-{i}",f"witness-{i}",digest(b.docs[i]),
-                    b.base.base.highwater,b.base.base.base.base.head,
+                    b.base.base.highwater,b.base.base.base.base.base.head,
                     self.parent,format(i+20,"064x"),1) for i in range(3)]
         self.signed=[self.sign(i,self.docs[i]) for i in range(3)]
         self.pins={f"witness-{i}":digest(self.docs[i]) for i in range(3)}
