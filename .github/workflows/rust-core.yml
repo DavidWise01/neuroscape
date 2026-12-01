@@ -70,6 +70,9 @@ jobs:
       - name: RUST-248 signed consumption anchor crash-window and minority preservation
         working-directory: .
         run: python3 rust/tests/test_external_consumption_anchor_rust248.py
+      - name: RUST-249 archived acknowledgment durability and withdrawal reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_ack_survival_rust249.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
