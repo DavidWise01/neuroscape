@@ -37,6 +37,9 @@ jobs:
       - name: RUST-237 local commit and external receipt finality reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_transaction_finality_rust237.py
+      - name: RUST-238 bounded external receipt acquisition and crash-window quarantine
+        working-directory: .
+        run: python3 rust/tests/test_external_receipt_acquisition_rust238.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
