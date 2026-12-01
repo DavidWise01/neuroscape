@@ -49,6 +49,9 @@ jobs:
       - name: RUST-241 historical identity survival and revoked-key replay
         working-directory: .
         run: python3 rust/tests/test_historical_rotation_survival_rust241.py
+      - name: RUST-242 revocation-effective sequence and frozen successor finality
+        working-directory: .
+        run: python3 rust/tests/test_revocation_time_finality_rust242.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
