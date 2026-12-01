@@ -2,6 +2,7 @@
 """RUST-206 real Ed25519 challenge controls, replay and shared-key tests."""
 import base64
 import copy
+import hashlib
 import subprocess
 import tempfile
 import unittest
@@ -19,7 +20,17 @@ class ControllerChallengeCases(unittest.TestCase):
         self.base=SessionCases("test_two_session_continuity_still_hold")
         self.base.setUp()
         self.tmp=tempfile.TemporaryDirectory(prefix="rust206-")
-        self.keys=self.base.base.base.base.keys
+        self.keys=[]
+        for i in range(3):
+            private=Path(self.tmp.name)/f"controller-{i}.key"
+            public=Path(self.tmp.name)/f"controller-{i}.pub"
+            subprocess.run(["openssl","genpkey","-algorithm","ED25519","-out",str(private)],
+                           check=True,capture_output=True)
+            subprocess.run(["openssl","pkey","-in",str(private),"-pubout","-out",str(public)],
+                           check=True,capture_output=True)
+            der=subprocess.run(["openssl","pkey","-pubin","-in",str(public),
+                                "-pubout","-outform","DER"],check=True,capture_output=True).stdout
+            self.keys.append((private,public.read_text(),hashlib.sha256(der).hexdigest()))
         self.names=sorted(self.base.meta)
         self.roots={pid:self.keys[i][2] for i,pid in enumerate(self.names)}
         self.challenges={pid:f"{i+300:064x}" for i,pid in enumerate(self.names)}
