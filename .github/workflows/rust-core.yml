@@ -43,6 +43,9 @@ jobs:
       - name: RUST-239 pinned endpoint identity and TLS-peer provenance qualification
         working-directory: .
         run: python3 rust/tests/test_pinned_endpoint_identity_rust239.py
+      - name: RUST-240 peer-bound HTTPS and dual-signed key rotation
+        working-directory: .
+        run: python3 rust/tests/test_peer_bound_rotation_rust240.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
