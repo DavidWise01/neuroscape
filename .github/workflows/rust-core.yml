@@ -85,6 +85,9 @@ jobs:
       - name: RUST-253 temporal custody challenges and correlated source responses
         working-directory: .
         run: python3 rust/tests/test_temporal_custody_challenge_rust253.py
+      - name: RUST-254 chained temporal epoch highwater and outside issuance receipts
+        working-directory: .
+        run: python3 rust/tests/test_chained_epoch_highwater_rust254.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
