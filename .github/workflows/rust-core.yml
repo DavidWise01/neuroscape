@@ -58,6 +58,9 @@ jobs:
       - name: RUST-244 independently pinned revocation highwater reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_revocation_highwater_rust244.py
+      - name: RUST-245 historical signed checkpoint quorum survival and fork reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_historical_quorum_survival_rust245.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
