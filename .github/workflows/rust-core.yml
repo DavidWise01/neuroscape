@@ -127,6 +127,8 @@ jobs:
         run: python3 rust/tests/test_controller_issuance_rust207.py
       - name: RUST-208 retain and replay complete signed issuer recovery evidence atomically
         run: python3 rust/tests/test_durable_issuer_rust208.py
+      - name: RUST-209 verify external pinned issuer checkpoints and historical evidence replay
+        run: python3 rust/tests/test_issuer_checkpoint_rust209.py
       - name: RUST-168 observe full real turn-based arcade match
         timeout-minutes: 8
         run: python3 rust/tests/run_rust168_match.py
