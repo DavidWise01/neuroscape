@@ -76,6 +76,9 @@ jobs:
       - name: RUST-250 exact frozen-pin external receipt restoration and crash recovery
         working-directory: .
         run: python3 rust/tests/test_external_receipt_restoration_rust250.py
+      - name: RUST-251 restoration source provenance and anti-laundering qualification
+        working-directory: .
+        run: python3 rust/tests/test_restoration_source_provenance_rust251.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
