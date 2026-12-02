@@ -199,6 +199,9 @@ jobs:
       - name: RUST-291 exact signed external highwater receipt survival and historical witness forks
         working-directory: .
         run: python3 rust/tests/test_external_signed_receipt_survival_rust291.py
+      - name: RUST-292 frozen signed external highwater receipt restoration and source provenance
+        working-directory: .
+        run: python3 rust/tests/test_frozen_signed_highwater_receipt_rust292.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
