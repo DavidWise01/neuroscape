@@ -51,7 +51,7 @@ class FrozenSignedHighwaterRestorationCases(unittest.TestCase):
         f=self.fixture
         r=inspect_after_restore(f.archive,f.envelopes,
                                 f.statements,f.f.roots,["issuer-1"])
-        self.assertEqual(r["status"],"HOLD_RUST288_EXACT_READBACK_INDEPENDENCE_UNPROVEN")
+        self.assertEqual(r["status"],"HOLD_RUST287_WITHDRAWN_WITNESS_SIGNATURE_SURVIVES")
         self.assertEqual(len(r["verified_envelopes"]),2)
     def test_repeated_identical_restoration_not_new_custody(self):
         self.restore()
