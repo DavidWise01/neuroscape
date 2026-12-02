@@ -112,6 +112,9 @@ jobs:
       - name: RUST-262 signed external source-consumption receipts and coordinated rollback
         working-directory: .
         run: python3 rust/tests/test_external_source_consumption_rust262.py
+      - name: RUST-263 frozen exact source receipt archive survival and withdrawn witness qualification
+        working-directory: .
+        run: python3 rust/tests/test_external_source_receipt_survival_rust263.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
