@@ -127,6 +127,9 @@ jobs:
       - name: RUST-267 exact outside highwater archive survival and coordinated repin qualification
         working-directory: .
         run: python3 rust/tests/test_external_highwater_survival_rust267.py
+      - name: RUST-268 frozen external highwater restoration and signed acquisition source
+        working-directory: .
+        run: python3 rust/tests/test_frozen_highwater_restoration_rust268.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
