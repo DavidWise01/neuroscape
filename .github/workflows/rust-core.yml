@@ -133,6 +133,9 @@ jobs:
       - name: RUST-269 persistent highwater-restoration source challenge and cross-session replay
         working-directory: .
         run: python3 rust/tests/test_persistent_highwater_restoration_rust269.py
+      - name: RUST-270 external highwater restoration consumption and signed witness reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_highwater_consumption_rust270.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
