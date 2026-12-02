@@ -31,9 +31,9 @@ class RestorationSourceConsumptionCases(unittest.TestCase):
                     witness_roots=x.f.roots,signed_source=f.signed,
                     source_roots=f.root,frozen_source_pins=f.source_pins,
                     previous_source_sha256=f.previous)
-    def consume(self,head=GENESIS,generation=0,**changes):
+    def consume(self,head=GENESIS,generation=0,fail_at=None,**changes):
         args=self.args();args.update(changes)
-        return consume(self.path,args,head,generation)
+        return consume(self.path,args,head,generation,fail_at=fail_at)
     def test_one_use_source_preserves_original_witness(self):
         x=self.consume()
         self.assertEqual(x["historical_witness_id"],"issuer-1")
