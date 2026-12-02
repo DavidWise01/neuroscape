@@ -157,6 +157,9 @@ jobs:
       - name: RUST-277 persistent highwater receipt restoration-source challenges and cross-session replay
         working-directory: .
         run: python3 rust/tests/test_persistent_highwater_receipt_restoration_rust277.py
+      - name: RUST-278 signed external highwater receipt source-consumption reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_highwater_receipt_consumption_rust278.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
