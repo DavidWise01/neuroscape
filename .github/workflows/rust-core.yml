@@ -184,6 +184,9 @@ jobs:
       - name: RUST-286 signed frozen restoration-source highwater and historical witness reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_restoration_source_highwater_rust286.py
+      - name: RUST-287 exact signed external restoration-source receipt survival and historical forks
+        working-directory: .
+        run: python3 rust/tests/test_external_restoration_source_survival_rust287.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
