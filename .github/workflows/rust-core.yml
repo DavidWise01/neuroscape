@@ -145,6 +145,9 @@ jobs:
       - name: RUST-273 persistent external consumption-checkpoint restoration challenges and cross-session replay
         working-directory: .
         run: python3 rust/tests/test_persistent_consumption_restoration_rust273.py
+      - name: RUST-274 external consumption-restoration highwater and independent witness reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_consumption_restoration_rust274.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
