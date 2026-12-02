@@ -160,6 +160,9 @@ jobs:
       - name: RUST-278 signed external highwater receipt source-consumption reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_highwater_receipt_consumption_rust278.py
+      - name: RUST-279 exact signed external highwater consumption receipt survival and withdrawal
+        working-directory: .
+        run: python3 rust/tests/test_external_highwater_consumption_survival_rust279.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
