@@ -181,6 +181,9 @@ jobs:
       - name: RUST-285 persistent frozen restoration-source consumption and cross-session replay
         working-directory: .
         run: python3 rust/tests/test_persistent_restoration_source_ledger_rust285.py
+      - name: RUST-286 signed frozen restoration-source highwater and historical witness reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_restoration_source_highwater_rust286.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
