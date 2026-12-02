@@ -114,8 +114,10 @@ class CheckpointSurvivalCases(unittest.TestCase):
         signed=copy.deepcopy(self.f.signed[1])
         signed["statement"]["checkpoint_challenge_sha256"]="f"*64
         signed=self.f.signers.sign(1,signed["statement"])
-        self._replace(1,signed,repin=False)
-        self.assertEqual(self.inspect()["status"],"HOLD_RUST259_MISSING_HISTORICAL_CHECKPOINT")
+        pinned=self.archive/(self.envelope_pins["issuer-1"]+".json")
+        pinned.write_bytes(canonical(signed))
+        self.assertEqual(self.inspect()["status"],
+                         "HOLD_RUST259_ALTERED_OR_REPLACED_ARCHIVE_BYTES")
     def test_unknown_withdrawn_witness_rejected(self):
         with self.assertRaisesRegex(ValueError,"RUST259_UNKNOWN_WITHDRAWN_WITNESS"):
             self.inspect(["outsider"])
