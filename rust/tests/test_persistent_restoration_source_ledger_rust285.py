@@ -79,7 +79,7 @@ class RestorationSourceConsumptionCases(unittest.TestCase):
         self.assertEqual(inspect(self.path)["generation"],0)
     def test_unfrozen_source_repin_fails(self):
         self.fixture.amend(repin=False,acquisition_channel_sha256="f"*64)
-        with self.assertRaisesRegex(ValueError,"RUST280_REPINNED_SOURCE_CLAIM"):
+        with self.assertRaisesRegex(ValueError,"RUST284_REPINNED_SOURCE_CLAIM"):
             self.consume()
     def test_pre_replace_crash_no_consumption(self):
         with self.assertRaisesRegex(RuntimeError,"RUST285_PRE_REPLACE_CRASH"):
