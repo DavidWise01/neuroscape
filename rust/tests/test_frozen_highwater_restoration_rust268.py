@@ -15,13 +15,13 @@ class FrozenHighwaterRestorationCases(unittest.TestCase):
         f=self.fixture
         self.historical="issuer-1"
         self.source="issuer-0"
-        self.original_pin=f.envelope_pins[self.historical]
+        self.original_pin=f.envelopes[self.historical]
         self.original_bytes=(f.archive/(self.original_pin+".json")).read_bytes()
         (f.archive/(self.original_pin+".json")).unlink()
         self.previous="0"*64
         self.root={self.source:f.f.roots[self.source]}
         self.claim=provenance(self.source,self.historical,self.original_pin,
-            f.statement_pins[self.historical],format(2681,"064x"),
+            f.statements[self.historical],format(2681,"064x"),
             format(2682,"064x"),self.previous)
         self.signed=f.f.signers.sign(0,self.claim)
         self.source_pins={self.source:sha(canonical(self.claim))}
@@ -31,8 +31,8 @@ class FrozenHighwaterRestorationCases(unittest.TestCase):
         args=dict(archive=f.archive,
             raw=self.original_bytes if raw is None else raw,
             historical_witness_id=self.historical,
-            frozen_envelope_pins=f.envelope_pins,
-            frozen_statement_pins=f.statement_pins,
+            frozen_envelope_pins=f.envelopes,
+            frozen_statement_pins=f.statements,
             witness_roots=f.f.roots,signed_source=self.signed,
             source_roots=self.root,frozen_source_pins=self.source_pins,
             previous_source_sha256=self.previous)
@@ -49,8 +49,8 @@ class FrozenHighwaterRestorationCases(unittest.TestCase):
     def test_full_archive_readback_and_withdrawal(self):
         self.restore()
         f=self.fixture
-        r=inspect_after_restore(f.archive,f.envelope_pins,
-                                f.statement_pins,f.f.roots,["issuer-1"])
+        r=inspect_after_restore(f.archive,f.envelopes,
+                                f.statements,f.f.roots,["issuer-1"])
         self.assertEqual(r["status"],"HOLD_RUST268_EXACT_READBACK_INDEPENDENCE_UNPROVEN")
         self.assertEqual(len(r["verified_envelopes"]),2)
     def test_repeated_identical_restoration_not_new_custody(self):
