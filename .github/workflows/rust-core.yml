@@ -97,6 +97,9 @@ jobs:
       - name: RUST-257 persistent minority rejoin challenge consumption and fork replay
         working-directory: .
         run: python3 rust/tests/test_persistent_minority_rejoin_rust257.py
+      - name: RUST-258 external minority consumption checkpoints and multi-epoch rollback
+        working-directory: .
+        run: python3 rust/tests/test_external_minority_checkpoint_rust258.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
