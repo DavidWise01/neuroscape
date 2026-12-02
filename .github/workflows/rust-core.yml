@@ -121,6 +121,9 @@ jobs:
       - name: RUST-265 persistent historical restoration-source challenge and identity replay
         working-directory: .
         run: python3 rust/tests/test_persistent_restoration_source_rust265.py
+      - name: RUST-266 frozen external restoration highwater and historical identity reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_restoration_highwater_rust266.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
