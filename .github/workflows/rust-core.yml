@@ -103,6 +103,9 @@ jobs:
       - name: RUST-259 exact checkpoint archive survival, withdrawal and rollback
         working-directory: .
         run: python3 rust/tests/test_external_checkpoint_survival_rust259.py
+      - name: RUST-260 original checkpoint restoration and cross-custodian source attestation
+        working-directory: .
+        run: python3 rust/tests/test_cross_custodian_restoration_rust260.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
