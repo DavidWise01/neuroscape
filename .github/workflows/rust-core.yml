@@ -172,6 +172,9 @@ jobs:
       - name: RUST-282 signed external restoration consumption highwater and witness reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_highwater_restoration_consumption_rust282.py
+      - name: RUST-283 exact external restoration-consumption receipt survival and disputed witness history
+        working-directory: .
+        run: python3 rust/tests/test_external_restoration_consumption_survival_rust283.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
