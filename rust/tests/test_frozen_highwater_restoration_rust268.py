@@ -62,16 +62,16 @@ class FrozenHighwaterRestorationCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"RUST268_FROZEN_ORIGINAL_BYTES_CONFLICT"):
             self.restore(raw=self.original_bytes+b"x")
     def test_original_envelope_pin_not_replaceable(self):
-        pinned=dict(self.fixture.envelope_pins);pinned[self.historical]="f"*64
+        pinned=dict(self.fixture.envelopes);pinned[self.historical]="f"*64
         with self.assertRaisesRegex(ValueError,"RUST268_FROZEN_ORIGINAL_BYTES_CONFLICT"):
             self.restore(frozen_envelope_pins=pinned)
     def test_original_statement_pin_not_replaceable(self):
-        pinned=dict(self.fixture.statement_pins);pinned[self.historical]="f"*64
+        pinned=dict(self.fixture.statements);pinned[self.historical]="f"*64
         with self.assertRaisesRegex(ValueError,"RUST268_FROZEN_ORIGINAL_STATEMENT_CONFLICT"):
             self.restore(frozen_statement_pins=pinned)
     def test_original_historical_signature_forged(self):
         obj=json.loads(self.original_bytes);obj["signature_b64"]="forged"
-        raw=canonical(obj);pinned=dict(self.fixture.envelope_pins)
+        raw=canonical(obj);pinned=dict(self.fixture.envelopes)
         pinned[self.historical]=sha(raw)
         with self.assertRaises(ValueError):
             self.restore(raw=raw,frozen_envelope_pins=pinned)
