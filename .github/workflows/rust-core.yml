@@ -106,6 +106,9 @@ jobs:
       - name: RUST-260 original checkpoint restoration and cross-custodian source attestation
         working-directory: .
         run: python3 rust/tests/test_cross_custodian_restoration_rust260.py
+      - name: RUST-261 persistent cross-session restoration source-challenge consumption
+        working-directory: .
+        run: python3 rust/tests/test_source_challenge_consumption_rust261.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
