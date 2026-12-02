@@ -118,6 +118,9 @@ jobs:
       - name: RUST-264 frozen external source receipt restoration and custodial identity preservation
         working-directory: .
         run: python3 rust/tests/test_frozen_source_restoration_rust264.py
+      - name: RUST-265 persistent historical restoration-source challenge and identity replay
+        working-directory: .
+        run: python3 rust/tests/test_persistent_restoration_source_rust265.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
