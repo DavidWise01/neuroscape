@@ -202,6 +202,9 @@ jobs:
       - name: RUST-292 frozen signed external highwater receipt restoration and source provenance
         working-directory: .
         run: python3 rust/tests/test_frozen_signed_highwater_receipt_rust292.py
+      - name: RUST-293 persistent signed receipt restoration-source consumption and cross-session replay
+        working-directory: .
+        run: python3 rust/tests/test_persistent_signed_receipt_consumption_rust293.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
