@@ -136,6 +136,9 @@ jobs:
       - name: RUST-270 external highwater restoration consumption and signed witness reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_highwater_consumption_rust270.py
+      - name: RUST-271 exact external highwater-consumption checkpoint survival and witness withdrawal
+        working-directory: .
+        run: python3 rust/tests/test_external_consumption_survival_rust271.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
