@@ -178,6 +178,9 @@ jobs:
       - name: RUST-284 frozen restoration-consumption receipt recovery and source provenance
         working-directory: .
         run: python3 rust/tests/test_frozen_restoration_consumption_receipt_rust284.py
+      - name: RUST-285 persistent frozen restoration-source consumption and cross-session replay
+        working-directory: .
+        run: python3 rust/tests/test_persistent_restoration_source_ledger_rust285.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
