@@ -115,6 +115,9 @@ jobs:
       - name: RUST-263 frozen exact source receipt archive survival and withdrawn witness qualification
         working-directory: .
         run: python3 rust/tests/test_external_source_receipt_survival_rust263.py
+      - name: RUST-264 frozen external source receipt restoration and custodial identity preservation
+        working-directory: .
+        run: python3 rust/tests/test_frozen_source_restoration_rust264.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
