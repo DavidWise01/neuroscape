@@ -175,6 +175,9 @@ jobs:
       - name: RUST-283 exact external restoration-consumption receipt survival and disputed witness history
         working-directory: .
         run: python3 rust/tests/test_external_restoration_consumption_survival_rust283.py
+      - name: RUST-284 frozen restoration-consumption receipt recovery and source provenance
+        working-directory: .
+        run: python3 rust/tests/test_frozen_restoration_consumption_receipt_rust284.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
