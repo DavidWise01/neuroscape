@@ -192,7 +192,7 @@ def inspect_after_restore(archive,frozen_envelope_pins,
                           withdrawn_witnesses=()):
     item=inspect_archive(archive,frozen_envelope_pins,
                          frozen_statement_pins,witness_roots,withdrawn_witnesses)
-    if item["status"] in ("HOLD_RUST283_INDEPENDENT_HIGHWATER_CUSTODY_UNPROVEN",
-                          "HOLD_RUST283_WITHDRAWN_WITNESS_SIGNATURE_SURVIVES"):
+    if item["status"] in ("HOLD_RUST287_INDEPENDENT_HIGHWATER_CUSTODY_UNPROVEN",
+                          "HOLD_RUST287_WITHDRAWN_WITNESS_SIGNATURE_SURVIVES"):
         return {**item,"status":"HOLD_RUST288_EXACT_READBACK_INDEPENDENCE_UNPROVEN"}
     return item
