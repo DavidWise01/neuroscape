@@ -130,6 +130,9 @@ jobs:
       - name: RUST-268 frozen external highwater restoration and signed acquisition source
         working-directory: .
         run: python3 rust/tests/test_frozen_highwater_restoration_rust268.py
+      - name: RUST-269 persistent highwater-restoration source challenge and cross-session replay
+        working-directory: .
+        run: python3 rust/tests/test_persistent_highwater_restoration_rust269.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
