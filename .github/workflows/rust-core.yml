@@ -109,6 +109,9 @@ jobs:
       - name: RUST-261 persistent cross-session restoration source-challenge consumption
         working-directory: .
         run: python3 rust/tests/test_source_challenge_consumption_rust261.py
+      - name: RUST-262 signed external source-consumption receipts and coordinated rollback
+        working-directory: .
+        run: python3 rust/tests/test_external_source_consumption_rust262.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
