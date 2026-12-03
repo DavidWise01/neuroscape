@@ -220,6 +220,9 @@ jobs:
       - name: RUST-298 signed external persistent restoration-consumption highwater and historical forks
         working-directory: .
         run: python3 rust/tests/test_external_persistent_highwater_rust298.py
+      - name: RUST-299 exact signed persistent highwater receipt survival and historical forks
+        working-directory: .
+        run: python3 rust/tests/test_external_persistent_receipt_survival_rust299.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
