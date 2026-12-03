@@ -229,6 +229,9 @@ jobs:
       - name: RUST-301 persistent frozen signed external receipt consumption and cross-session replay
         working-directory: .
         run: python3 rust/tests/test_persistent_external_receipt_consumption_rust301.py
+      - name: RUST-302 signed external persistent receipt highwater and historical witness reconciliation
+        working-directory: .
+        run: python3 rust/tests/test_external_signed_persistent_highwater_rust302.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
