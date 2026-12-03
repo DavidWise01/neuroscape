@@ -208,6 +208,9 @@ jobs:
       - name: RUST-294 signed external restoration-consumption highwater and historical witness forks
         working-directory: .
         run: python3 rust/tests/test_external_signed_consumption_highwater_rust294.py
+      - name: RUST-295 exact signed external restoration-consumption highwater receipt survival
+        working-directory: .
+        run: python3 rust/tests/test_external_signed_consumption_survival_rust295.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
