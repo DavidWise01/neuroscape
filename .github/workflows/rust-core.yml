@@ -211,6 +211,9 @@ jobs:
       - name: RUST-295 exact signed external restoration-consumption highwater receipt survival
         working-directory: .
         run: python3 rust/tests/test_external_signed_consumption_survival_rust295.py
+      - name: RUST-296 frozen signed restoration-consumption receipt restoration and source provenance
+        working-directory: .
+        run: python3 rust/tests/test_frozen_signed_consumption_receipt_rust296.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
