@@ -232,6 +232,9 @@ jobs:
       - name: RUST-302 signed external persistent receipt highwater and historical witness reconciliation
         working-directory: .
         run: python3 rust/tests/test_external_signed_persistent_highwater_rust302.py
+      - name: RUST-303 exact signed external persistent highwater receipt survival and historical forks
+        working-directory: .
+        run: python3 rust/tests/test_external_signed_highwater_survival_rust303.py
       - name: Rust clippy
         run: cargo clippy --all-targets --locked -- -D warnings
       - name: Compile browser WebAssembly
